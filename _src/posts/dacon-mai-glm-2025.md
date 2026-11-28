@@ -33,6 +33,8 @@ date_basis: "저장소 생성일"
 
 가장 의외였던 건 PCA였다. 차원 축소는 단순히 파일 크기를 줄이기 위한 후처리가 아니라, variant detection을 방해하는 noise dimension을 제거하는 핵심 단계였다. raw 1280D는 `0.4955`였지만 PCA 768D는 `0.5445`까지 올랐다. 심지어 PCA 256D와 768D가 같은 점수를 냈기 때문에, 필요한 신호는 생각보다 낮은 차원에 압축되어 있었다.
 
+![저장소 README의 최종 제출 13건. 모델을 2.5b로 키우고 레이어를 섞고 pooling을 바꾼 10건이 전부 0.5420에서 0.5445 사이에 머물렀다. 그 천장을 넘은 건 objective를 바꾼 contrastive 하나(0.54805)뿐이다. 아래 둘은 다른 아키텍처를 쓴 HyenaDNA 0.4977과 NT-v2 50m 0.4925다.](/assets/dacon-mai-glm-2025/submission-ceiling.png)
+
 ## 실패한 가정
 
 처음에는 더 큰 모델, 더 복잡한 pooling, 더 많은 layer 조합이 이길 것이라고 기대했다. 실제 결과는 반대에 가까웠다.

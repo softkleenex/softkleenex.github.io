@@ -15,14 +15,14 @@
     <meta property="og:title" content="MAI 유전체 모델 대회 회고 | Softkleenex Archive" />
     <meta property="og:description" content="DNA 서열 임베딩의 variant 민감도를 겨루는 대회에서 815팀 중 91위. 2.5B 모델이 500m를 못 이겼고, PCA와 contrastive learning이 실제 해답이었다." />
     <meta property="og:url" content="https://softkleenex.github.io/posts/dacon-mai-glm-2025/" />
-    <meta property="og:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
-    <meta property="og:image:width" content="460" />
-    <meta property="og:image:height" content="460" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/dacon-mai-glm-2025/submission-ceiling.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="865" />
     <meta property="article:published_time" content="2025-11-28" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MAI 유전체 모델 대회 회고 | Softkleenex Archive" />
     <meta name="twitter:description" content="DNA 서열 임베딩의 variant 민감도를 겨루는 대회에서 815팀 중 91위. 2.5B 모델이 500m를 못 이겼고, PCA와 contrastive learning이 실제 해답이었다." />
-    <meta name="twitter:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/dacon-mai-glm-2025/submission-ceiling.png" />
     <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -169,6 +169,7 @@
 </tbody>
 </table></div>
 <p>가장 의외였던 건 PCA였다. 차원 축소는 단순히 파일 크기를 줄이기 위한 후처리가 아니라, variant detection을 방해하는 noise dimension을 제거하는 핵심 단계였다. raw 1280D는 <code>0.4955</code>였지만 PCA 768D는 <code>0.5445</code>까지 올랐다. 심지어 PCA 256D와 768D가 같은 점수를 냈기 때문에, 필요한 신호는 생각보다 낮은 차원에 압축되어 있었다.</p>
+<figure><img width="1360" height="865" alt="저장소 README의 최종 제출 13건. 모델을 2.5b로 키우고 레이어를 섞고 pooling을 바꾼 10건이 전부 0.5420에서 0.5445 사이에 머물렀다. 그 천장을 넘은 건 objective를 바꾼 contrastive 하나(0.54805)뿐이다. 아래 둘은 다른 아키텍처를 쓴 HyenaDNA 0.4977과 NT-v2 50m 0.4925다." src="/assets/dacon-mai-glm-2025/submission-ceiling.png" /><figcaption aria-hidden="true">저장소 README의 최종 제출 13건. 모델을 2.5b로 키우고 레이어를 섞고 pooling을 바꾼 10건이 전부 0.5420에서 0.5445 사이에 머물렀다. 그 천장을 넘은 건 objective를 바꾼 contrastive 하나(0.54805)뿐이다. 아래 둘은 다른 아키텍처를 쓴 HyenaDNA 0.4977과 NT-v2 50m 0.4925다.</figcaption></figure>
 <h2>실패한 가정</h2>
 <p>처음에는 더 큰 모델, 더 복잡한 pooling, 더 많은 layer 조합이 이길 것이라고 기대했다. 실제 결과는 반대에 가까웠다.</p>
 <ol>
