@@ -30,6 +30,12 @@ baseline은 단순했다. 댓글 본문, rule, positive example 2개, negative e
 
 결국 원인은 LoRA adapter와 base model의 mismatch였다. adapter는 다른 크기의 Qwen model에 맞춰 학습됐고, inference kernel에서는 `Qwen2.5-1.5B-Instruct`에 붙였다. 더 무서운 점은 이 과정이 명시적으로 crash하지 않았다는 것이다. `PEFT`가 로딩 과정에서 큰 에러를 내지 않으니 겉보기에는 정상처럼 보였지만, 실제 출력은 전부 무너졌다.
 
+증거는 모델 바깥에 있었다. adapter config 파일은 base model을 `Qwen/Qwen2.5-1.5B-Instruct`라고 적어 뒀지만, 그 adapter가 올라와 있던 데이터셋 이름은 `reddit-4b-think`였다. 게다가 Qwen 2.5 공식 라인업에는 4B 모델 자체가 없다. 같은 대회에 올라와 있던 다른 adapter와 나란히 놓고 보니 차이는 더 분명했다. 그쪽은 base model을 `Qwen2.5-1.5B-Instruct-GPTQ-Int4`라고 양자화 variant까지 적었고, `train.pkl` 5.9MB와 `val.pkl` 726KB 같은 학습 산출물이 함께 있었고, fold0부터 fold4까지 k-fold 구성이 그대로 남아 있었다. 내가 쓴 쪽에는 그 중 아무것도 없었다. config 파일은 공유할 때 손으로 고칠 수 있지만, 학습 산출물과 폴드 구조는 고치기 어렵다.
+
+![docs/FAILURE_ANALYSIS.md에 적어 둔 가설 세 개의 확신도. 증거를 모으기 전에는 base model 불일치 80%, 이진 분류로 학습된 adapter 60%, prompt 형식 불일치 40%였고, 증거 수집 뒤에는 85%, 40%, 15%가 됐다. 증거는 1순위를 끌어올린 게 아니라 나머지 둘을 깎아냈다.](/assets/kaggle-jigsaw-acrc-portfolio/hypothesis-confidence.png)
+
+다만 이 결론은 끝까지 검증하지 못했다. 확인 방법은 명확했다. base model이 정확히 일치하는 다른 adapter를 같은 10건에 돌려 보고, 출력이 0.0에서 풀리는지 보면 된다. 그 대조 실험을 하기 전에 대회가 끝났다. 그래서 기록에 남은 확신도는 100%가 아니라 85%다. 원인을 좁히는 것과 원인을 증명하는 것은 다른 일이고, 여기서는 앞쪽까지만 했다.
+
 이건 production ML에서 자주 보는 종류의 문제다. config가 있고, weight가 로드되고, inference가 돌아가면 성공처럼 보인다. 하지만 output distribution을 보지 않으면 시스템은 조용히 잘못된 값을 계속 낼 수 있다. 조용한 실패는 모델 안에서만 나는 게 아니다. [모기 궤적 예측](/posts/dacon-mosquito-trajectory-prediction/)에서는 제출 파일의 행 정렬이 같은 방식으로 조용히 어긋났다.
 
 ## 배운 것
