@@ -16,6 +16,8 @@ date_basis: "저장소 생성일"
 
 초기 분석에서는 class 개수는 균형에 가까웠지만, class별 난이도는 전혀 균형이 아니었다. 빠른 LightGBM benchmark 기준으로 일부 class는 F1이 0.90을 넘었지만, class `9`, `0`, `15`, `19`, `3`은 크게 무너졌다. 이 때문에 단순 accuracy 관점보다 “Macro-F1에서 발목 잡는 class가 무엇인지”를 먼저 보는 방향으로 실험을 잡았다.
 
+![베이스라인 LightGBM 기준 클래스별 F1. 학습 샘플 21,693개를 21개 클래스가 똑같이 1,033개씩 나눠 가졌는데도 클래스 9는 0.2056, 0은 0.2489, 15는 0.2511, 19는 0.4474, 3은 0.5105까지 내려갔다. 나머지 16개는 전부 0.90을 넘었다. 개수의 균형이 난이도의 균형은 아니었다.](/assets/dacon-shipping-anomaly-detection/class-f1-imbalance.png)
+
 feature engineering은 52개 원본 센서를 149개 후보 feature로 확장하는 방식이었다. class 평균 차이가 큰 `X_19`, `X_37`, `X_40`, `X_11`, `X_28`을 중심으로 interaction을 만들고, row-level mean/std/skew/kurtosis, quantile, IQR, positive/negative count, PCA component, KMeans cluster label과 거리 feature를 추가했다. 상관이 높은 pair는 일부 제거해서 feature 수 증가가 그대로 noise가 되지 않도록 했다.
 
 모델은 LightGBM, XGBoost, CatBoost를 soft voting으로 묶었다. GPU를 적극적으로 쓰려고 했지만, 실제 운영에서는 CatBoost GPU가 약 11.8GB를 요청하다가 8GB VRAM 환경에서 OOM으로 죽었다. 결국 LightGBM과 XGBoost는 GPU를 쓰고, CatBoost는 CPU로 돌리는 하이브리드 구성이 더 현실적이었다.
