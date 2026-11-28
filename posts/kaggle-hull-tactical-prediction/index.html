@@ -172,7 +172,7 @@
 <p>이건 단순한 hyperparameter 실패가 아니었다. frozen submission 구조에서 dynamic risk throttling이나 regime detection이 없었다는 설계상의 한계였다. 모델이 "방향 예측"에 집중했고, "지금은 예측을 줄여야 하는 시장인가"를 충분히 다루지 못했다.</p>
 <h2>검증에서 배운 점</h2>
 <p>repo에는 <code>v24</code> 계열 validation 결과가 남아 있다. walk-forward validation에서는 <code>70</code>개 window를 사용했고, <code>v24_sharpe</code>는 약 <code>8.30</code>, optimized 기준은 약 <code>8.54</code>로 기록되어 있다. validation만 보면 꽤 그럴듯했다.</p>
-<p>하지만 live phase는 validation보다 더 냉정했다. 시계열 문제에서 검증은 leakage를 줄이는 최소 조건이지, 미래 regime 적응을 보장하지 않는다. 특히 금융 데이터에서는 과거 window를 아무리 조심스럽게 나눠도, 앞으로 올 volatility spike나 liquidity 변화, macro event를 그대로 재현할 수 없다.</p>
+<p>하지만 live phase는 validation보다 더 냉정했다. 시계열 문제에서 검증은 leakage를 줄이는 최소 조건이지, 미래 regime 적응을 보장하지 않는다. <a href="/posts/dacon-k-league-pass-prediction/">K리그 패스 좌표 예측</a>에서는 같은 문제를 Leave-One-Game-Out으로 눈에 보이게 만들었다. 새 경기로 넘어갈 때의 gap이 모델 복잡도보다 중요했다. 특히 금융 데이터에서는 과거 window를 아무리 조심스럽게 나눠도, 앞으로 올 volatility spike나 liquidity 변화, macro event를 그대로 재현할 수 없다.</p>
 <p>이 대회에서 배운 검증의 한계는 분명했다.</p>
 <ul>
 <li>public leaderboard overfitting을 피하는 것은 필요조건이다.</li>

@@ -48,7 +48,7 @@ repo의 분석 문서에서는 이 패러다임을 `Regression -> Selection + Mi
 
 분산 실행과 후처리 과정에서 고유 ID와 예측 좌표의 매칭이 미묘하게 뒤틀렸다. 좌표값 자체는 그럴듯하지만, 다른 sample의 좌표를 제출하면 metric은 당연히 무너진다. 이 문제를 해결하기 위해 마지막 단계에서 ID 기반 `pd.merge`와 `sample_submission.csv` 기준 재정렬을 강제했다.
 
-이건 꽤 중요한 교훈이었다. competition에서는 모델이 틀릴 수도 있지만, 파이프라인이 틀릴 수도 있다. 특히 좌표 예측처럼 row alignment가 절대적인 문제에서는 제출 파일 검증이 모델 성능만큼 중요하다.
+이건 꽤 중요한 교훈이었다. competition에서는 모델이 틀릴 수도 있지만, 파이프라인이 틀릴 수도 있다. 특히 좌표 예측처럼 row alignment가 절대적인 문제에서는 제출 파일 검증이 모델 성능만큼 중요하다. [심장질환 예측](/posts/kaggle-heart-disease-prediction/)에서는 같은 교훈을 더 비싸게 치렀다. private 1위와 0.00029 차이까지 올려놓고 막판 제출이 `SubmissionStatus.ERROR`로 죽었다.
 
 ![제출 로그에 남은 public score 39건. 0.4804에서 0.6876까지 올라가는 동안, 좌표값은 정상인데 행 정렬이 어긋난 제출 5건이 그대로 0점으로 떨어졌다(빨강). 최종 기록 0.6886은 이 로그 이후의 5-cohort blend다.](/assets/dacon-mosquito-trajectory-prediction/public-score-and-alignment-bug.png)
 

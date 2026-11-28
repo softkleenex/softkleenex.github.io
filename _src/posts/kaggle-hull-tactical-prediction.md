@@ -50,7 +50,7 @@ training phase의 public leaderboard에는 Sharpe `17.0+` 같은 비현실적인
 
 repo에는 `v24` 계열 validation 결과가 남아 있다. walk-forward validation에서는 `70`개 window를 사용했고, `v24_sharpe`는 약 `8.30`, optimized 기준은 약 `8.54`로 기록되어 있다. validation만 보면 꽤 그럴듯했다.
 
-하지만 live phase는 validation보다 더 냉정했다. 시계열 문제에서 검증은 leakage를 줄이는 최소 조건이지, 미래 regime 적응을 보장하지 않는다. 특히 금융 데이터에서는 과거 window를 아무리 조심스럽게 나눠도, 앞으로 올 volatility spike나 liquidity 변화, macro event를 그대로 재현할 수 없다.
+하지만 live phase는 validation보다 더 냉정했다. 시계열 문제에서 검증은 leakage를 줄이는 최소 조건이지, 미래 regime 적응을 보장하지 않는다. [K리그 패스 좌표 예측](/posts/dacon-k-league-pass-prediction/)에서는 같은 문제를 Leave-One-Game-Out으로 눈에 보이게 만들었다. 새 경기로 넘어갈 때의 gap이 모델 복잡도보다 중요했다. 특히 금융 데이터에서는 과거 window를 아무리 조심스럽게 나눠도, 앞으로 올 volatility spike나 liquidity 변화, macro event를 그대로 재현할 수 없다.
 
 이 대회에서 배운 검증의 한계는 분명했다.
 

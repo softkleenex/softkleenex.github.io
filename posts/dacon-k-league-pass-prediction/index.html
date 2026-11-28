@@ -121,7 +121,7 @@
         </p>
       </header>
       <p>이 프로젝트는 2024 시즌 K리그 경기 데이터를 바탕으로 episode의 마지막 패스 도착 좌표 <code>(x, y)</code>를 예측하는 DACON 대회 기록이다. 최종 private score는 <code>13.5100</code>, private rank는 1,782팀 중 121등, 상위 약 6.8%였다.</p>
-<p>처음에는 축구 패스니까 복잡한 sequence model이나 많은 domain feature가 좋을 것 같았다. 하지만 실제로는 "새 경기에서도 무너지지 않는 단순한 공간 baseline"이 훨씬 중요했다. 이 대회는 모델 복잡도보다 OOD 일반화와 검증 방식이 더 크게 남은 프로젝트였다.</p>
+<p>처음에는 축구 패스니까 복잡한 sequence model이나 많은 domain feature가 좋을 것 같았다. 하지만 실제로는 "새 경기에서도 무너지지 않는 단순한 공간 baseline"이 훨씬 중요했다. 이 대회는 모델 복잡도보다 OOD 일반화와 검증 방식이 더 크게 남은 프로젝트였다. <a href="/posts/kaggle-hull-tactical-prediction/">Hull Tactical 시장 예측</a>에서는 이 감각이 부족해 대가를 치렀다. public 과적합은 피했는데 live regime shift에는 졌다.</p>
 <h2>문제를 어떻게 바꿨나</h2>
 <p>대회 입력은 경기 내 패스 이벤트 sequence, 선수와 팀 정보, 시간 정보였고, 출력은 마지막 패스의 도착 좌표였다. 평가 지표는 Euclidean distance라 낮을수록 좋았다.</p>
 <p>가장 먼저 한 중요한 선택은 절대 좌표를 직접 맞히는 대신, 시작점 대비 변화량인 <code>dx</code>, <code>dy</code>를 예측하는 것이었다. 축구에서 패스는 필드의 절대 위치도 중요하지만, 실제로는 현재 공 위치에서 어떤 방향과 거리로 전개되는지가 더 자연스럽다. delta prediction은 모델이 특정 좌표에 과하게 외우는 것을 줄이고, 패스 벡터의 물리적 의미를 더 잘 보게 했다.</p>

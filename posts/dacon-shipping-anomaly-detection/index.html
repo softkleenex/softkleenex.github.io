@@ -120,7 +120,7 @@
           <time datetime="2025-10-02">2025년 10월 2일</time> · <a href="https://github.com/softkleenex/dacon-shipping-anomaly-detection">저장소</a>
         </p>
       </header>
-      <p>해양 장비 센서 데이터에서 정상과 비정상 작동 유형을 구분하는 DACON 대회였다. 입력은 <code>X_01</code>부터 <code>X_52</code>까지 익명화된 52개 센서 신호였고, 목표는 21개 class를 맞히는 다중분류였다. 평가지표는 Macro-F1이라서 평균적으로 맞히는 것보다, 어려운 class를 방치하지 않는 것이 중요했다.</p>
+      <p>해양 장비 센서 데이터에서 정상과 비정상 작동 유형을 구분하는 DACON 대회였다. 입력은 <code>X_01</code>부터 <code>X_52</code>까지 익명화된 52개 센서 신호였고, 목표는 21개 class를 맞히는 다중분류였다. 평가지표는 Macro-F1이라서 평균적으로 맞히는 것보다, 어려운 class를 방치하지 않는 것이 중요했다. 익명 피처만 주어지는 조건은 <a href="/posts/dacon-toss-ctr-prediction/">Toss CTR 예측</a>과 같았다. 지표가 무엇을 원하는지 먼저 보는 쪽이 모델 크기보다 중요하다는 건 <a href="/posts/dacon-mai-glm-2025/">MAI 유전체 모델 대회</a>에서 더 분명하게 나왔다.</p>
 <p>이 대회에서 가장 어려웠던 점은 도메인 해석이 거의 막혀 있었다는 것이다. 센서 이름이 무엇을 의미하는지 모르는 상태에서 분산, 상관, class별 평균 차이, 클러스터 거리 같은 통계적 단서로만 비정상 작동 패턴을 찾아야 했다. 최종 private 결과는 <code>0.75515</code>, 236등 / 946팀, 상위 24.9%였다. 1위 <code>0.88997</code>과의 격차가 있어서 만족스러운 상위권 성과는 아니었지만, 블랙박스 센서 데이터에서 feature engineering과 ensemble 운영의 한계를 꽤 선명하게 배운 프로젝트였다.</p>
 <h2>접근</h2>
 <p>초기 분석에서는 class 개수는 균형에 가까웠지만, class별 난이도는 전혀 균형이 아니었다. 빠른 LightGBM benchmark 기준으로 일부 class는 F1이 0.90을 넘었지만, class <code>9</code>, <code>0</code>, <code>15</code>, <code>19</code>, <code>3</code>은 크게 무너졌다. 이 때문에 단순 accuracy 관점보다 “Macro-F1에서 발목 잡는 class가 무엇인지”를 먼저 보는 방향으로 실험을 잡았다.</p>

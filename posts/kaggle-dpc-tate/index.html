@@ -156,7 +156,7 @@
 </table></div>
 <p>흥미로운 점은 MBR이 항상 점수를 올리지는 않았다는 것이다. 기록에는 <code>33.8 -&gt; 30.8 -&gt; 33.6 -&gt; 32.3</code>처럼 parameter가 조금만 흔들려도 점수가 출렁이는 흔적이 있다. 결국 안정적인 baseline을 버리지 않고, 실패 버전을 빠르게 되돌릴 수 있는 version control 감각이 중요했다.</p>
 <h2>진짜 난이도는 자동화였다</h2>
-<p>이 프로젝트에서 가장 오래 남은 것은 번역 모델보다 Kaggle 자동화의 실패 모드였다.</p>
+<p>이 프로젝트에서 가장 오래 남은 것은 번역 모델보다 Kaggle 자동화의 실패 모드였다. <a href="/posts/kaggle-stanford-rna-3d-folding-2/">Stanford RNA 3D 예측</a>에서 같은 자동화 루프를 300회 이상 돌렸을 때는, 막힌 곳이 속도가 아니라 검증 층이었다.</p>
 <ol>
 <li>Kaggle P100 GPU의 <code>sm_60</code> 아키텍처가 최신 PyTorch/bfloat16/bitsandbytes 조합과 충돌했다.</li>
 <li><code>/kaggle/input</code> mount path가 바뀌면서 hardcoded path가 깨졌다.</li>

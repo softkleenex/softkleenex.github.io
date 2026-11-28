@@ -35,7 +35,7 @@ Akkadian transliteration은 일반적인 영어 tokenization과 잘 맞지 않�
 
 ## 진짜 난이도는 자동화였다
 
-이 프로젝트에서 가장 오래 남은 것은 번역 모델보다 Kaggle 자동화의 실패 모드였다.
+이 프로젝트에서 가장 오래 남은 것은 번역 모델보다 Kaggle 자동화의 실패 모드였다. [Stanford RNA 3D 예측](/posts/kaggle-stanford-rna-3d-folding-2/)에서 같은 자동화 루프를 300회 이상 돌렸을 때는, 막힌 곳이 속도가 아니라 검증 층이었다.
 
 1. Kaggle P100 GPU의 `sm_60` 아키텍처가 최신 PyTorch/bfloat16/bitsandbytes 조합과 충돌했다.
 2. `/kaggle/input` mount path가 바뀌면서 hardcoded path가 깨졌다.

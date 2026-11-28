@@ -60,7 +60,7 @@ date_basis: "저장소 생성일"
 
 이 대회는 BioAI라는 단어보다, representation learning 문제를 어떻게 읽을 것인가가 더 중요했다.
 
-1. metric이 embedding space를 평가하면 objective도 embedding space를 직접 겨냥해야 한다.
+1. metric이 embedding space를 평가하면 objective도 embedding space를 직접 겨냥해야 한다. 지표를 먼저 보는 습관은 [K리그 패스 좌표 예측](/posts/dacon-k-league-pass-prediction/)에서 단단한 Zone baseline이 복잡한 모델을 이긴 경험과 같은 뿌리다.
 2. PCA는 단순 압축이 아니라 noise reduction일 수 있다.
 3. 모델 크기보다 pretraining corpus와 task alignment가 중요하다.
 4. fine-tuning은 "무엇을 학습시키는가"가 틀리면 compute만 태운다.

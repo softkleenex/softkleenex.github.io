@@ -30,7 +30,7 @@ baseline은 단순했다. 댓글 본문, rule, positive example 2개, negative e
 
 결국 원인은 LoRA adapter와 base model의 mismatch였다. adapter는 다른 크기의 Qwen model에 맞춰 학습됐고, inference kernel에서는 `Qwen2.5-1.5B-Instruct`에 붙였다. 더 무서운 점은 이 과정이 명시적으로 crash하지 않았다는 것이다. `PEFT`가 로딩 과정에서 큰 에러를 내지 않으니 겉보기에는 정상처럼 보였지만, 실제 출력은 전부 무너졌다.
 
-이건 production ML에서 자주 보는 종류의 문제다. config가 있고, weight가 로드되고, inference가 돌아가면 성공처럼 보인다. 하지만 output distribution을 보지 않으면 시스템은 조용히 잘못된 값을 계속 낼 수 있다.
+이건 production ML에서 자주 보는 종류의 문제다. config가 있고, weight가 로드되고, inference가 돌아가면 성공처럼 보인다. 하지만 output distribution을 보지 않으면 시스템은 조용히 잘못된 값을 계속 낼 수 있다. 조용한 실패는 모델 안에서만 나는 게 아니다. [모기 궤적 예측](/posts/dacon-mosquito-trajectory-prediction/)에서는 제출 파일의 행 정렬이 같은 방식으로 조용히 어긋났다.
 
 ## 배운 것
 

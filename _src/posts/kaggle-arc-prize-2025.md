@@ -52,7 +52,7 @@ rule-based DSL은 필요한 출발점이었다. 작은 grid에서 rotate, flip, 
 1. predefined primitive 안에 없는 개념은 찾을 수 없다.
 2. object, containment, symmetry, counting을 모두 grid-level numpy operation으로만 표현하기 어렵다.
 3. train example 2-4개에 딱 맞는 program이 test input에서도 맞는다는 보장이 없다.
-4. pixel-level partial score가 좋아도 pass@2 task score는 0이 될 수 있다.
+4. pixel-level partial score가 좋아도 pass@2 task score는 0이 될 수 있다. 로컬 지표와 제출 점수가 이렇게 갈라지는 건 이 대회만의 일이 아니었다. [모기 궤적 예측](/posts/dacon-mosquito-trajectory-prediction/)에서는 행 정렬 하나로, [심장질환 예측](/posts/kaggle-heart-disease-prediction/)에서는 제출 파일 형식 하나로 같은 일이 벌어졌다.
 
 그래서 이 프로젝트는 "DSL을 만들면 ARC가 풀린다"보다 "DSL만으로는 어디까지 막히는지"를 확인한 쪽에 가깝다.
 

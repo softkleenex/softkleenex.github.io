@@ -52,7 +52,7 @@ pseudo-labeling은 test prediction confidence가 높은 샘플을 train에 다�
 1. ensemble/post-processing 과정에서 확률값이 `[0, 1]` 범위를 미세하게 벗어났을 가능성
 2. pseudo-labeling 후 test set을 다시 분리하면서 `id` order가 어긋났을 가능성
 
-이건 모델링 문제가 아니라 운영 문제였다. AUC가 높아도 제출 파일이 깨지면 아무 의미가 없다. 다음부터는 submission 생성 직후 아래 검증이 pipeline 마지막에 강제로 들어가야 한다.
+이건 모델링 문제가 아니라 운영 문제였다. AUC가 높아도 제출 파일이 깨지면 아무 의미가 없다. 같은 종류의 사고를 [모기 궤적 예측](/posts/dacon-mosquito-trajectory-prediction/)에서도 냈다. 거기서는 좌표값은 정상인데 행 정렬만 어긋난 제출이 그대로 0점이 됐다. 다음부터는 submission 생성 직후 아래 검증이 pipeline 마지막에 강제로 들어가야 한다.
 
 ```python
 assert submission["Heart Disease"].between(0, 1).all()

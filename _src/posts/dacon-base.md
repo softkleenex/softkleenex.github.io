@@ -14,7 +14,7 @@ date_basis: "저장소 생성일"
 
 ## 왜 만들었나
 
-대회 막판에는 사람도 에이전트도 급해진다. 좋은 feature인지, public LB에만 맞춘 도박인지, 제출 파일 이름과 로그 행이 맞는지 확인하지 못한 채 넘어가기 쉽다. `dacon-base`는 그 지점을 줄이기 위한 바닥 공사에 가깝다.
+대회 막판에는 사람도 에이전트도 급해진다. 좋은 feature인지, public LB에만 맞춘 도박인지, 제출 파일 이름과 로그 행이 맞는지 확인하지 못한 채 넘어가기 쉽다. `dacon-base`는 그 지점을 줄이기 위한 바닥 공사에 가깝다. 그 바닥 공사가 왜 필요한지는 실패 쪽 기록이 더 잘 보여 준다. [심장질환 예측](/posts/kaggle-heart-disease-prediction/)은 막판 제출이 에러로 죽었고, [모기 궤적 예측](/posts/dacon-mosquito-trajectory-prediction/)은 행 정렬이 어긋난 제출이 0점이 됐고, [HAI 2025 딥페이크 탐지](/posts/dacon-hai-2025/)는 점수를 올린 방법이 규정 위반이었다.
 
 - [`docs/MASTER_PLAN.md`](https://github.com/softkleenex/dacon-base/blob/HEAD/docs/MASTER_PLAN.md)로 validation-first 원칙과 작업 단계를 고정한다.
 - [`docs/DATA_DICTIONARY.md`](https://github.com/softkleenex/dacon-base/blob/HEAD/docs/DATA_DICTIONARY.md)로 feature 의미와 EDA 발견을 공유 메모리로 남긴다.

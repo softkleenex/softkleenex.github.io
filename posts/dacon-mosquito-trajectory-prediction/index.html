@@ -172,7 +172,7 @@
 <h3>Permutation leak 디버깅</h3>
 <p>가장 아찔했던 문제는 로컬 검증과 리더보드가 갑자기 벌어진 순간이었다. 예측 좌표의 개수와 값은 정상처럼 보이는데, 제출 점수가 급락했다. 원인은 모델이 아니라 행 정렬이었다.</p>
 <p>분산 실행과 후처리 과정에서 고유 ID와 예측 좌표의 매칭이 미묘하게 뒤틀렸다. 좌표값 자체는 그럴듯하지만, 다른 sample의 좌표를 제출하면 metric은 당연히 무너진다. 이 문제를 해결하기 위해 마지막 단계에서 ID 기반 <code>pd.merge</code>와 <code>sample_submission.csv</code> 기준 재정렬을 강제했다.</p>
-<p>이건 꽤 중요한 교훈이었다. competition에서는 모델이 틀릴 수도 있지만, 파이프라인이 틀릴 수도 있다. 특히 좌표 예측처럼 row alignment가 절대적인 문제에서는 제출 파일 검증이 모델 성능만큼 중요하다.</p>
+<p>이건 꽤 중요한 교훈이었다. competition에서는 모델이 틀릴 수도 있지만, 파이프라인이 틀릴 수도 있다. 특히 좌표 예측처럼 row alignment가 절대적인 문제에서는 제출 파일 검증이 모델 성능만큼 중요하다. <a href="/posts/kaggle-heart-disease-prediction/">심장질환 예측</a>에서는 같은 교훈을 더 비싸게 치렀다. private 1위와 0.00029 차이까지 올려놓고 막판 제출이 <code>SubmissionStatus.ERROR</code>로 죽었다.</p>
 <figure><img width="1360" height="740" alt="제출 로그에 남은 public score 39건. 0.4804에서 0.6876까지 올라가는 동안, 좌표값은 정상인데 행 정렬이 어긋난 제출 5건이 그대로 0점으로 떨어졌다(빨강). 최종 기록 0.6886은 이 로그 이후의 5-cohort blend다." src="/assets/dacon-mosquito-trajectory-prediction/public-score-and-alignment-bug.png" /><figcaption aria-hidden="true">제출 로그에 남은 public score 39건. 0.4804에서 0.6876까지 올라가는 동안, 좌표값은 정상인데 행 정렬이 어긋난 제출 5건이 그대로 0점으로 떨어졌다(빨강). 최종 기록 0.6886은 이 로그 이후의 5-cohort blend다.</figcaption></figure>
 <h2>회고</h2>
 <p>이 대회에서 재미있었던 점은, 성능 개선이 "더 복잡한 모델"이 아니라 "문제를 물리적으로 더 정확히 보는 방식"에서 나왔다는 것이다. 모기는 생물이고 궤적은 3D 물리 공간에 있다. 그 사실을 전처리, 후보 생성, 후처리, ensemble에 계속 반영할수록 점수가 좋아졌다.</p>

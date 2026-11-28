@@ -169,7 +169,7 @@
 </ol>
 <p>가장 중요한 교훈은 "반복 속도"가 "좋은 탐색"을 보장하지 않는다는 점이다. 300회 이상 돌릴 수 있어도, 좋은 surrogate validation이 없으면 agent는 같은 종류의 실패를 조금씩 다르게 반복한다. 특히 3D 구조 예측처럼 global geometry가 중요한 문제에서는 로컬 실행 성공과 리더보드 점수 사이의 거리가 크다.</p>
 <h2>다음에 다시 한다면</h2>
-<p>다시 이 문제를 한다면 자동화 루프를 더 느리게 만들더라도 검증 층을 먼저 강화할 것이다.</p>
+<p>다시 이 문제를 한다면 자동화 루프를 더 느리게 만들더라도 검증 층을 먼저 강화할 것이다. <a href="/posts/kaggle-dpc-tate/">Deep Past 아카드어 번역</a>에서도 모델보다 Kaggle 자동화의 실패 모드가 더 오래 남았다. 서로 다른 도메인에서 같은 결론에 닿았다.</p>
 <ol>
 <li>distance constraint별 ablation을 작게 고정한다.</li>
 <li>RMSD/TM-score 계열 local validation proxy를 별도 리포트로 남긴다.</li>

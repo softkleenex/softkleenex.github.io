@@ -60,7 +60,7 @@ FAISS 기반 RAG engine은 Kaggle dataset mount 경로 때문에 자주 깨졌�
 
 ## 회고
 
-이 프로젝트에서 제일 크게 배운 건 RAG와 VLM은 모델 품질만으로 완성되지 않는다는 점이다. 인증, tokenization, pathing, notebook execution state 같은 작은 엔지니어링 문제가 하나라도 흔들리면 전체 pipeline이 바로 멈춘다.
+이 프로젝트에서 제일 크게 배운 건 RAG와 VLM은 모델 품질만으로 완성되지 않는다는 점이다. 인증, tokenization, pathing, notebook execution state 같은 작은 엔지니어링 문제가 하나라도 흔들리면 전체 pipeline이 바로 멈춘다. 같은 종류의 벽을 [Stanford RNA 3D 예측](/posts/kaggle-stanford-rna-3d-folding-2/)과 [Deep Past 아카드어 번역](/posts/kaggle-dpc-tate/)에서도 만났다. 둘 다 모델보다 자동화와 실행 환경이 더 어려웠다.
 
 또 하나는 의료 도메인의 출력 설계다. 임상 요약과 환자 설명을 하나의 답변에 섞으면 둘 다 애매해지기 쉽다. Sentinel-Clinician과 Sentinel-Guide를 나눈 것은 좋은 선택이었다. 하나는 정확한 clinical triage에 집중하고, 다른 하나는 쉬운 언어와 행동 안내에 집중할 수 있었다.
 

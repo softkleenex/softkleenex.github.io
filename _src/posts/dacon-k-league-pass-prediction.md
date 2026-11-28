@@ -10,7 +10,7 @@ date_basis: "저장소 생성일"
 
 이 프로젝트는 2024 시즌 K리그 경기 데이터를 바탕으로 episode의 마지막 패스 도착 좌표 `(x, y)`를 예측하는 DACON 대회 기록이다. 최종 private score는 `13.5100`, private rank는 1,782팀 중 121등, 상위 약 6.8%였다.
 
-처음에는 축구 패스니까 복잡한 sequence model이나 많은 domain feature가 좋을 것 같았다. 하지만 실제로는 "새 경기에서도 무너지지 않는 단순한 공간 baseline"이 훨씬 중요했다. 이 대회는 모델 복잡도보다 OOD 일반화와 검증 방식이 더 크게 남은 프로젝트였다.
+처음에는 축구 패스니까 복잡한 sequence model이나 많은 domain feature가 좋을 것 같았다. 하지만 실제로는 "새 경기에서도 무너지지 않는 단순한 공간 baseline"이 훨씬 중요했다. 이 대회는 모델 복잡도보다 OOD 일반화와 검증 방식이 더 크게 남은 프로젝트였다. [Hull Tactical 시장 예측](/posts/kaggle-hull-tactical-prediction/)에서는 이 감각이 부족해 대가를 치렀다. public 과적합은 피했는데 live regime shift에는 졌다.
 
 ## 문제를 어떻게 바꿨나
 

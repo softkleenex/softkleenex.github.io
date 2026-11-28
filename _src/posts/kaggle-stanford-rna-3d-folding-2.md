@@ -47,7 +47,7 @@ repo의 README는 이 프로젝트를 `Autonomous MLOps Pipeline`으로 설명�
 
 ## 다음에 다시 한다면
 
-다시 이 문제를 한다면 자동화 루프를 더 느리게 만들더라도 검증 층을 먼저 강화할 것이다.
+다시 이 문제를 한다면 자동화 루프를 더 느리게 만들더라도 검증 층을 먼저 강화할 것이다. [Deep Past 아카드어 번역](/posts/kaggle-dpc-tate/)에서도 모델보다 Kaggle 자동화의 실패 모드가 더 오래 남았다. 서로 다른 도메인에서 같은 결론에 닿았다.
 
 1. distance constraint별 ablation을 작게 고정한다.
 2. RMSD/TM-score 계열 local validation proxy를 별도 리포트로 남긴다.
