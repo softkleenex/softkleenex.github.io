@@ -44,6 +44,14 @@ date_basis: "저장소 생성일(신뢰도 낮음)"
 
 사실 검증을 한 번 거치니 기획안의 톤이 달라졌다. "이런 서비스가 있으면 좋겠다"에서 "이 시장과 회사 자산을 보면 이런 서비스가 말이 된다"로 바뀌었다.
 
+검증 표를 세어 보면 그 톤이 어디서 왔는지가 더 분명하다. 리포트는 주장을 여섯 묶음으로 나눠 표로 적었는데, 항목이 모두 `40`개다. 그중 John Hancock Vitality 선례가 `10`개, 한화생명이 이미 가지고 있는 것이 `10`개다. 둘을 합치면 절반이다. 반면 시장 규모와 성장 전망은 `6`개뿐이다.
+
+![FACT_CHECK_REPORT.md 의 검증 표 여섯 개에 적힌 항목 수. John Hancock Vitality 선례 10개와 한화생명이 이미 가진 것 10개가 합쳐 전체 40개의 절반을 차지하고, 시장 데이터 6개, AI 자산관리 수익률 6개, 경쟁사 동향 4개, 기술 레퍼런스 4개가 뒤를 잇는다. 40개 전부 검증됨으로 표시됐고 확인 불가는 0건이다. 설득의 무게가 시장 전망이 아니라 선례와 보유 자산에 실려 있다.](/assets/hlftc/fact-check-evidence-mix.png)
+
+시장이 커진다는 말은 누구나 할 수 있으니 그쪽에 무게를 싣지 않은 것이 맞았다고 본다. 심사위원이 반박하기 어려운 건 "이 회사는 이미 HELLO 앱과 AI 조직을 가지고 있다"와 "같은 걸 John Hancock 이 해서 이런 숫자가 나왔다" 쪽이다.
+
+리포트가 고치라고 한 건 두 건뿐이었고 둘 다 기획안에 반영했다. `한화 금융 3사 통합`은 투자증권 포함 여부를 확인하지 못해 `한화 금융사 통합`으로 바꿨고, `보험료 할인 최대 20%`는 John Hancock 의 실제 할인폭이 `15%`라서 달성치로 읽히지 않게 `목표 최대 20%`로 바꿨다. 두 번째 쪽이 특히 위험했다. 벤치마크보다 높은 숫자를 근거 없이 적어 두면, 검증된 나머지 `39`개까지 같이 의심받는다.
+
 ## 솔루션 구조
 
 제안한 플랫폼은 네 개 layer로 구성했다.
@@ -89,6 +97,6 @@ date_basis: "저장소 생성일(신뢰도 낮음)"
 기획안 본문은 [IDEA_LifeTwin_AI_v2.md](https://github.com/softkleenex/hlftc/blob/HEAD/docs/IDEA_LifeTwin_AI_v2.md),
 수치 검증은 [FACT_CHECK_REPORT.md](https://github.com/softkleenex/hlftc/blob/HEAD/docs/FACT_CHECK_REPORT.md),
 슬라이드 메시지는 [PPT_CONTENT_FINAL.md](https://github.com/softkleenex/hlftc/blob/HEAD/docs/PPT_CONTENT_FINAL.md),
-발표 스크립트와 제출 메모는 [submission-notes/](https://github.com/softkleenex/hlftc/tree/HEAD/submission-notes)에 있다.
+발표 스크립트는 [VIDEO_SCRIPT.md](https://github.com/softkleenex/hlftc/blob/HEAD/submission-notes/VIDEO_SCRIPT.md)에 있다.
 
 모델링 대회가 아니라 서비스 기획 공모였던 만큼, 남은 산출물도 코드가 아니라 문서와 발표 자료다.
