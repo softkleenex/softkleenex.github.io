@@ -15,14 +15,14 @@
     <meta property="og:title" content="웹 미니게임 해커톤 회고 | Softkleenex Archive" />
     <meta property="og:description" content="DACON 월간 웹 미니게임 해커톤 참가 기록. 스킬트리와 스테이지를 전부 버리고 원 버튼 패링이라는 코어 루프 하나에 몰아넣은 스코프 관리 판단을 정리했다." />
     <meta property="og:url" content="https://softkleenex.github.io/posts/dacon-webgamming/" />
-    <meta property="og:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
-    <meta property="og:image:width" content="460" />
-    <meta property="og:image:height" content="460" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/dacon-webgamming/boss-phase-pressure.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="705" />
     <meta property="article:published_time" content="2026-06-28" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="웹 미니게임 해커톤 회고 | Softkleenex Archive" />
     <meta name="twitter:description" content="DACON 월간 웹 미니게임 해커톤 참가 기록. 스킬트리와 스테이지를 전부 버리고 원 버튼 패링이라는 코어 루프 하나에 몰아넣은 스코프 관리 판단을 정리했다." />
-    <meta name="twitter:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/dacon-webgamming/boss-phase-pressure.png" />
     <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -128,6 +128,10 @@
 <h2>구현</h2>
 <p>구현은 Vite와 Vanilla TypeScript, HTML5 Canvas 2D API로 했다. 별도 게임 엔진을 쓰지 않고 직접 game loop, projectile update, collision, boss phase, particle, floating text를 구성했다. 오디오는 Web Audio API로 합성해서 외부 사운드 에셋 의존도를 줄였다.</p>
 <p>보스는 체력에 따라 phase가 바뀐다. phase 1은 기본 단발 투사체, phase 2는 빠른 확산탄과 laser charge, phase 3은 더 빠른 곡선 투사체와 강한 압박을 사용한다. 플레이어는 마우스 위치 또는 터치 위치를 따라 좌우로 움직이고, 클릭/스페이스 입력으로 짧은 parry window를 연다. 이 타이밍에 투사체나 laser가 닿으면 반사되어 보스에게 damage가 들어간다.</p>
+<p>그 “강한 압박”을 숫자로 보면 어디서 오는지 분명해진다. 보스 HP는 <code>4000</code>이고, <code>2800</code> 아래에서 phase 2로, <code>1200</code> 아래에서 phase 3으로 넘어간다. 발사 간격은 <code>500ms</code>에서 <code>350ms</code>, <code>200ms</code>로 줄고 한 번에 나가는 탄은 1발, 2발, 3발로 늘어난다. 두 값을 합치면 탄과 탄 사이 평균 간격이 <code>500ms</code>에서 <code>175ms</code>, <code>66.7ms</code>가 된다. 7.5배다.</p>
+<figure><img width="1360" height="705" alt="src/main.ts 의 보스 페이즈별 공격 상수. 발사 간격은 500ms에서 350ms, 200ms로 줄고 한 번에 나가는 탄은 1발에서 2발, 3발로 늘어, 탄과 탄 사이 평균 간격이 500ms에서 175ms, 66.7ms가 된다. 반면 패링 창 180ms와 쿨다운 150ms는 페이즈와 무관하게 고정이다. 페이즈 2부터 이미 탄 간격이 패링 창보다 짧아진다." src="/assets/dacon-webgamming/boss-phase-pressure.png" /><figcaption aria-hidden="true">src/main.ts 의 보스 페이즈별 공격 상수. 발사 간격은 500ms에서 350ms, 200ms로 줄고 한 번에 나가는 탄은 1발에서 2발, 3발로 늘어, 탄과 탄 사이 평균 간격이 500ms에서 175ms, 66.7ms가 된다. 반면 패링 창 180ms와 쿨다운 150ms는 페이즈와 무관하게 고정이다. 페이즈 2부터 이미 탄 간격이 패링 창보다 짧아진다.</figcaption></figure>
+<p>반면 플레이어 쪽은 <code>parryMaxDuration</code> 180ms 하나로 고정돼 있다. 패링이 끝나면 150ms 쿨다운이 걸리고 그동안은 입력이 아예 먹지 않으니, 아무리 빨리 눌러도 330ms에 한 번이 최대다. phase 3에서는 그 한 주기가 지나가는 동안 탄이 다섯 발 가까이 날아온다.</p>
+<p>난이도 곡선을 만들 손잡이가 플레이어 쪽에는 없다. 입력을 하나로 줄였으니 당연한 결과이고, 그래서 곡선은 전부 보스 쪽 숫자 세 개 — 간격, 탄 수, 속도 — 로만 만들어졌다. 조작을 단순하게 만든 대가를 튜닝 쪽에서 치른 셈이다.</p>
 <p>시각적 스타일은 네온 아케이드 쪽으로 잡았다. 화면 전체 grid, 보스 glow, laser warning, CRT 느낌의 UI, 파티클 폭발 같은 요소는 모두 “규칙 설명 없이도 지금 무슨 일이 벌어졌는지 보이게 하자”는 목적이었다.</p>
 <h2>회고</h2>
 <p>가장 잘한 판단은 아이디어를 끝까지 줄인 것이다. 기획 문서에는 여러 후보가 있었지만, 최종적으로 원 버튼 패링 액션을 선택하면서 구현 경로가 선명해졌다. 덕분에 조작, 충돌, 보스 패턴, 사운드, 연출이 같은 방향으로 쌓였다.</p>
