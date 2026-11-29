@@ -15,14 +15,14 @@
     <meta property="og:title" content="Stanford RNA 3D 예측 | Softkleenex Archive" />
     <meta property="og:description" content="LLM agent 루프를 300회 이상 돌려 RNA 3D 구조를 예측해 0.41124점(905/1877). 반복 속도가 아니라 검증 층의 부재가 병목이었다는 기록." />
     <meta property="og:url" content="https://softkleenex.github.io/posts/kaggle-stanford-rna-3d-folding-2/" />
-    <meta property="og:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
-    <meta property="og:image:width" content="460" />
-    <meta property="og:image:height" content="460" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/kaggle-stanford-rna-3d-folding-2/score-feedback-gap.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="705" />
     <meta property="article:published_time" content="2026-05-04" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Stanford RNA 3D 예측 | Softkleenex Archive" />
     <meta name="twitter:description" content="LLM agent 루프를 300회 이상 돌려 RNA 3D 구조를 예측해 0.41124점(905/1877). 반복 속도가 아니라 검증 층의 부재가 병목이었다는 기록." />
-    <meta name="twitter:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/kaggle-stanford-rna-3d-folding-2/score-feedback-gap.png" />
     <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -168,6 +168,10 @@
 <li>자동화가 강한 영역과 약한 영역을 분리해서 관찰했다.</li>
 </ol>
 <p>가장 중요한 교훈은 "반복 속도"가 "좋은 탐색"을 보장하지 않는다는 점이다. 300회 이상 돌릴 수 있어도, 좋은 surrogate validation이 없으면 agent는 같은 종류의 실패를 조금씩 다르게 반복한다. 특히 3D 구조 예측처럼 global geometry가 중요한 문제에서는 로컬 실행 성공과 리더보드 점수 사이의 거리가 크다.</p>
+<p>로그를 세어 보면 그 거리가 숫자로 남는다. <code>logs/history_v9.log</code> 에는 <code>v37</code>부터 <code>v349</code>까지 313개 버전이 462행으로 적혀 있는데, 점수 칸에 실제 숫자가 들어온 행은 7개뿐이고 그 7개가 전부 같은 값 <code>0.387</code>이다. 368행은 <code>N/A</code>이고, 54행에는 점수 대신 <code>SubmissionStatus.PENDING</code>이나 <code>SubmissionStatus.COMPLETE</code>라는 상태 문자열이 들어가 있다. 채점이 끝나기 전에 다음 회차가 시작됐다는 뜻이다.</p>
+<figure><img width="1360" height="705" alt="logs/history_v9.log 462행의 점수 칸에 실제로 들어 있던 값. 숫자가 들어온 행은 7개(전부 0.387)뿐이고, 54행에는 점수 대신 SubmissionStatus.PENDING 22개와 COMPLETE 32개 문자열이, 368행에는 N/A가 들어 있다. 나머지 33행은 비어 있다. 313개 버전을 돌리는 동안 다음 전략을 고를 근거로 쓸 점수는 거의 들어오지 않았다." src="/assets/kaggle-stanford-rna-3d-folding-2/score-feedback-gap.png" /><figcaption aria-hidden="true">logs/history_v9.log 462행의 점수 칸에 실제로 들어 있던 값. 숫자가 들어온 행은 7개(전부 0.387)뿐이고, 54행에는 점수 대신 SubmissionStatus.PENDING 22개와 COMPLETE 32개 문자열이, 368행에는 N/A가 들어 있다. 나머지 33행은 비어 있다. 313개 버전을 돌리는 동안 다음 전략을 고를 근거로 쓸 점수는 거의 들어오지 않았다.</figcaption></figure>
+<p>가끔 들어온 숫자도 믿을 게 못 됐다. <code>logs/broad_loop_v3.log</code> 를 보면 제출 API가 <code>400 Client Error: Bad Request</code>를 돌려준 바로 다음 줄에서 루프가 <code>SCORE ACHIEVED: 0.424</code>를 찍는다. 제출이 만들어지지 않았는데 점수가 나온 것이다. 시각도 맞지 않는다. <code>Submitting to leaderboard</code>가 23:58:20, 그 점수가 23:58:21이다. 리더보드 채점이 1초에 끝날 리 없으니 그건 채점 결과가 아니라 앞서 읽어 둔 값이다. 루프는 이 로그를 읽어 다음 전략을 정하도록 짜여 있었다.</p>
+<p>그러니 병목은 300회를 돌린 쪽이 아니었다. 300회를 돌리는 동안 되돌아오는 신호가 거의 없었고, 가끔 돌아온 신호마저 검증되지 않은 값이었다.</p>
 <h2>다음에 다시 한다면</h2>
 <p>다시 이 문제를 한다면 자동화 루프를 더 느리게 만들더라도 검증 층을 먼저 강화할 것이다. <a href="/posts/kaggle-dpc-tate/">Deep Past 아카드어 번역</a>에서도 모델보다 Kaggle 자동화의 실패 모드가 더 오래 남았다. 서로 다른 도메인에서 같은 결론에 닿았다.</p>
 <ol>
