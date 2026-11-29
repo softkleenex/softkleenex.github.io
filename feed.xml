@@ -131,7 +131,7 @@
       <guid isPermaLink="true">https://softkleenex.github.io/posts/kaggle-medgemma-clinical-rag-pipeline/</guid>
       <pubDate>Sat, 21 Feb 2026 09:00:00 +0900</pubDate>
       <category>Kaggle</category>
-      <description>방사선 리포트를 임상 리포트와 환자용 설명으로 나눠 내는 dual-agent RAG 파이프라인. 설명 난이도를 Grade 15.3에서 7.2로 낮추고 인증·경로 문제와 싸웠다.</description>
+      <description>방사선 리포트를 임상 리포트와 환자용 설명으로 나눠 내는 dual-agent RAG 파이프라인. 인증·경로 문제와 싸운 기록과, README에 적은 난이도 개선치의 비교 기준이 실은 코드에 박힌 상수였다는 되짚음.</description>
     </item>
     <item>
       <title>Kaggle S6E2 심장질환 예측</title>
