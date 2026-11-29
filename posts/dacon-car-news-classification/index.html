@@ -15,14 +15,14 @@
     <meta property="og:title" content="자동차 뉴스 분류 프롬프트 대회 회고 | Softkleenex Archive" />
     <meta property="og:description" content="프롬프트 한 줄만 제출하는 이진 분류 대회 기록. 샘플 46/46을 맞힌 짧은 한국어 문장이 public 0.856을 냈고, 한국어와 영어 프롬프트의 정확도 차이까지 비교했다." />
     <meta property="og:url" content="https://softkleenex.github.io/posts/dacon-car-news-classification/" />
-    <meta property="og:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
-    <meta property="og:image:width" content="460" />
-    <meta property="og:image:height" content="460" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/dacon-car-news-classification/submission-volatility.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="700" />
     <meta property="article:published_time" content="2025-09-23" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="자동차 뉴스 분류 프롬프트 대회 회고 | Softkleenex Archive" />
     <meta name="twitter:description" content="프롬프트 한 줄만 제출하는 이진 분류 대회 기록. 샘플 46/46을 맞힌 짧은 한국어 문장이 public 0.856을 냈고, 한국어와 영어 프롬프트의 정확도 차이까지 비교했다." />
-    <meta name="twitter:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/dacon-car-news-classification/submission-volatility.png" />
     <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -174,6 +174,10 @@
 <p>한국어 프롬프트와 영어 프롬프트의 차이도 컸다. 같은 의미라도 한국어 평균이 <code>85.5%</code>, 영어 평균이 <code>73.9%</code>로 나왔다. 한국어 기사 분류에서는 평가 모델이 한국어 조건문을 더 안정적으로 따라간 셈이다. 한국어를 직접 다룬 다른 기록으로 <a href="/posts/korean-writing-assessment-2026/">국립국어원 AI말평 글쓰기 채점</a>과 <a href="/posts/kaggle-medgemma-clinical-rag-pipeline/">MedGemma 임상 RAG 번역</a>이 있다.</p>
 <h2>실패가 더 가르쳐준 것</h2>
 <p>이 대회에서 가장 무서운 실패는 긴 프롬프트가 아니라 “조건이 빠진 짧은 프롬프트”였다. <code>자동차 1</code>처럼 너무 압축한 문장은 조건문이 아니어서 크게 무너졌다. <code>자동차=1, 기타=0</code>처럼 사람이 보기에는 명확한 표기도 실제 평가에서는 특수문자와 출력 형식 리스크가 커졌다.</p>
+<p>“크게 무너졌다”가 어느 정도인지는 점수식을 되짚으면 나온다. 수십 바이트짜리 프롬프트에서는 길이 항 <code>0.1 * sqrt(1 - (bytes / 3000)^2)</code>이 거의 <code>0.09999</code>다. 그러니 기록에 남은 <code>0.100</code>은 조금 틀렸다는 뜻이 아니라 정확도가 0이라는 뜻이다. 제출 28건 중 4건이 정확히 거기에 있었다.</p>
+<figure><img width="1360" height="700" alt="docs/SUBMISSION_HISTORY.md 에 적힌 제출 28건의 public 점수. 2025-09-04부터 09-18까지 0.100과 0.856 사이를 오르내린다. 0.30 미만이 7건이고 그중 4건은 정확히 0.100으로, 점수식에서 정확도가 0일 때 남는 값이다. 15번 차량 아니면 0, 맞으면 1.의 0.100과 17번 자동차 아니면 0, 맞으면 1.의 0.856은 같은 날 4분 차이로 올라갔다." src="/assets/dacon-car-news-classification/submission-volatility.png" /><figcaption aria-hidden="true">docs/SUBMISSION_HISTORY.md 에 적힌 제출 28건의 public 점수. 2025-09-04부터 09-18까지 0.100과 0.856 사이를 오르내린다. 0.30 미만이 7건이고 그중 4건은 정확히 0.100으로, 점수식에서 정확도가 0일 때 남는 값이다. 15번 차량 아니면 0, 맞으면 1.의 0.100과 17번 자동차 아니면 0, 맞으면 1.의 0.856은 같은 날 4분 차이로 올라갔다.</figcaption></figure>
+<p>점수가 얼마나 흔들렸는지도 기록에 그대로 남아 있다. 2025-09-14 23시 43분에 올린 <code>차량 아니면 0, 맞으면 1.</code>은 <code>0.100</code>이었고, 4분 뒤 23시 47분에 올린 <code>자동차 아니면 0, 맞으면 1.</code>은 <code>0.856</code>이었다. 단어 하나 차이다. 더 당황스러운 쪽은 13번과 17번인데, 문자열이 완전히 같은데도 <code>0.838</code>과 <code>0.856</code>으로 갈렸다. 평가 모델이 <code>temperature=0.4</code>로 돌았으니 같은 입력이 같은 출력을 준다는 보장이 없었다.</p>
+<p>그래서 제출 한 건의 점수만 놓고 프롬프트끼리 비교하기는 어려웠다. 같은 문자열이 만든 <code>0.838</code>과 <code>0.856</code> 사이의 폭이 그대로 노이즈의 하한이기 때문이다.</p>
 <p><code>차량</code>이라는 단어도 기대만큼 안정적이지 않았다. 전기차 배터리나 부품 뉴스 일부를 놓쳤고, 반대로 택시 서비스나 UAM처럼 넓은 모빌리티 맥락을 자동차로 끌고 갈 위험이 있었다. 이 문제의 경계는 “이동 수단 전반”이 아니라 “자동차 뉴스”였기 때문에, 단어 하나가 도메인 범위를 바꾸는 효과가 있었다.</p>
 <p>Chain-of-Thought 계열도 만능은 아니었다. <code>주제를 분석한 후 답하세요</code> 같은 process prompt는 로컬 정확도를 올릴 때가 있었지만, 길이가 늘고 출력에 설명이 섞일 가능성이 생겼다. prompt-only 대회에서는 모델을 더 생각하게 만드는 것보다, 채점기가 원하는 형식으로 안정적으로 수렴시키는 것이 더 실용적이었다.</p>
 <h2>최종 판단</h2>
