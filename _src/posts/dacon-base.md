@@ -22,6 +22,10 @@ date_basis: "저장소 생성일"
 - [`src/`](https://github.com/softkleenex/dacon-base/tree/HEAD/src), [`scripts/`](https://github.com/softkleenex/dacon-base/tree/HEAD/scripts), [`configs/`](https://github.com/softkleenex/dacon-base/tree/HEAD/configs), [`notebooks/`](https://github.com/softkleenex/dacon-base/tree/HEAD/notebooks)를 기본 구조로 나눠 재사용 가능한 코드를 흩어지지 않게 한다.
 - Kaggle dataset과 notebook push/pull 흐름을 Makefile에 묶어 local과 cloud 실행을 오갈 수 있게 한다.
 
+제일 효과가 큰 장치는 제출을 손이 아니라 명령으로 만든 쪽이었다. `make kaggle-submit`과 `make dacon-submit`은 `SUBMISSION_FILE`과 `MESSAGE`가 둘 다 채워져 있지 않으면 업로드를 시작하지 않고 바로 종료한다. 웹 폼으로 올리면 "이게 뭐였는지"를 비워 둔 채 제출할 수 있지만, 이 경로로는 그럴 수 없다. 제출 파일과 그 제출의 설명이 항상 같이 남는다. 로컬과 Kaggle 사이를 오가는 흐름도 `kaggle-push-data`, `kaggle-push-code`, `kaggle-push-notebook`, `kaggle-pull-output`, `kaggle-pull-data` 다섯 개 명령으로 고정해 뒀다. 무거운 학습은 Kaggle 커널로 넘기고 결과만 내려받는 왕복이 대회마다 다시 설계되지 않게 하기 위해서다.
+
+문서 쪽도 자리를 정해 뒀다. `docs/competition_info/`는 개요·평가·일정·규칙 네 파일로 나뉘어 있는데, 대회 중반에 평가 산식을 다시 찾아 헤매는 일을 없애려는 것이다. `docs/infrastructure/`에는 aihub, daconapi, huggingface, wandb, optuna, cloud_env 같은 도구별 사용 메모를 따로 두고, 새 도구를 추가할 때 쓸 `_template`도 함께 넣었다. 코드 쪽은 `make all` 한 줄이 format → lint → typecheck → test 순서로 돌고, `src/`를 data·features·models로 나눈 각 묶음에 대응하는 테스트 파일이 있다.
+
 ## 운영 철학
 
 이 템플릿의 중심은 “성능을 낸다”보다 “성능을 믿을 수 있게 만든다”에 있다. Public leaderboard가 빠른 feedback을 주더라도, 그 점수가 local CV와 어긋날 때는 기록이 없으면 다음 판단이 흐려진다. 특히 여러 후보를 cascade나 ensemble로 찍어낼 때는 파일명, 노트북, 결과 CSV, 로그 한 행이 서로 맞아야 한다.
