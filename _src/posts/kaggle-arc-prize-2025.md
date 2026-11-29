@@ -3,7 +3,7 @@ title: "ARC Prize 2025 추상 추론"
 subtitle: "로컬 98% 픽셀 매치도 pass@2에서는 0점이 되는 평가 구조"
 date: 2025-11-17
 category: "Kaggle"
-description: "rule-based DSL과 program search로 ARC에 도전해 public 1.67점. 로컬 97-98% 픽셀 매치가 왜 0점이 되는지, DSL 탐색이 어디서 막히는지를 정리했다."
+description: "rule-based DSL과 program search로 ARC에 도전해 public 1.67점. 커널 로그를 다시 재 보니 마지막 하이브리드 커널은 과제당 1.75ms, 고정 후보 20개만 확인하고 끝나고 있었다."
 repo: "kaggle-arc-prize-2025"
 date_basis: "저장소 생성일"
 ---
@@ -55,6 +55,20 @@ rule-based DSL은 필요한 출발점이었다. 작은 grid에서 rotate, flip, 
 4. pixel-level partial score가 좋아도 pass@2 task score는 0이 될 수 있다. 로컬 지표와 제출 점수가 이렇게 갈라지는 건 이 대회만의 일이 아니었다. [모기 궤적 예측](/posts/dacon-mosquito-trajectory-prediction/)에서는 행 정렬 하나로, [심장질환 예측](/posts/kaggle-heart-disease-prediction/)에서는 제출 파일 형식 하나로 같은 일이 벌어졌다.
 
 그래서 이 프로젝트는 "DSL을 만들면 ARC가 풀린다"보다 "DSL만으로는 어디까지 막히는지"를 확인한 쪽에 가깝다.
+
+조합 폭발을 실제로 만났는지는 저장소의 커널 로그로 확인할 수 있다. `kernel_output*/` 아홉 개에 Kaggle 실행 로그가 남아 있고, 각 로그에는 `Generating predictions` 줄과 `✓ Generated predictions for 240 tasks` 줄의 타임스탬프가 찍혀 있다. 두 줄 사이가 그 버전이 240개 test task 전부를 처리하는 데 쓴 시간이다.
+
+![ARC Prize 2025 저장소의 커널 로그 여덟 개에서 뽑은 과제당 예측 시간 막대그래프. 같은 240개 test task 기준으로 V1 베이스라인 1.58밀리초, V2 6.71, V3 5.46, V4 9.94, V5 16.60, V6 4.65, V7 DSL 프로그램 탐색 15.19밀리초다. 마지막 V8 하이브리드는 1.75밀리초로, 변환 목록이 아예 없는 V1 베이스라인 바로 위까지 내려간다. V7 은 원시연산 17개를 길이 3까지 곱집합으로 돌리지만 V8 은 단일 연산 15개와 손으로 고른 2연산 쌍 5개, 고정 후보 20개만 확인한다.](/assets/kaggle-arc-prize-2025/per-task-search-time.png)
+
+가장 오래 걸린 쪽은 V5 `16.60`ms 와 V7 `15.19`ms 였다. 그런데 DSL 과 고급 변환과 학습을 다 붙였다고 적어 둔 V8 은 과제당 `1.75`ms 다. 변환 목록이 아예 없는 V1 베이스라인이 `1.58`ms 였으니, V2 이후 모든 버전보다 적게 쓴 셈이다.
+
+코드를 열어 보면 이유가 그대로 나온다. V7 의 `synthesize()` 는 원시연산 `17`개를 놓고 `product(atomic_ops, repeat=length)` 를 길이 1부터 3까지 돌린다. 반면 V8 의 `synthesize_programs()` 는 단일 연산 `15`개를 확인하고, 하나도 통과하지 못했을 때만 `['crop_nonzero', 'scale_2x']` 같은 손으로 적어 둔 2연산 쌍 `5`개를 더 본다. 그것도 안 되면 `[['identity']]` 를 돌려준다. 고정 후보 `20`개짜리 목록이지 탐색이 아니다.
+
+V7 쪽도 깊이 3까지 다 가지는 않았다. `generate_programs()` 에는 `if len(programs) >= 1000: break` 가 걸려 있다. 길이 3 조합은 `17^3 = 4,913`개인데 `1,000`개에서 끊기고, `product` 는 사전순이라 첫 연산이 앞쪽 서너 개인 프로그램만 보고 끝난다.
+
+그러니 위에 적은 "조합 수가 폭발한다"는 이 저장소에서 실제로 일어난 일이 아니다. 조합이 폭발할 지점까지 간 커널이 없었다. 로컬 평가에서 `98.9%` 픽셀 일치까지 간 task 가 있었던 건 맞지만, 그건 깊은 탐색이 거기까지 밀어 올린 결과가 아니라 고정 후보 스무 개 중 하나가 우연히 근처에 떨어진 결과에 가깝다.
+
+반대쪽 끝도 같은 저장소에 있다. 외부 방법을 가져온 `compressarc` 커널은 GPU 로 과제당 `9.6`초, 합계 `1,146.8`초를 썼다. 로그 마지막에 그 커널이 직접 집계해 출력한 결과는 `172`개 test example 중 `96`개가 빈 예측이었고, 채점 가능한 `76`개에서 1차 시도 `0`개, 2차 시도 `0`개였다. 과제당 5천 배 넘게 쓴 쪽도 `0.00%` 였다.
 
 ## 다음에 다시 한다면
 
