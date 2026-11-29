@@ -15,14 +15,14 @@
     <meta property="og:title" content="국립국어원 AI말평 글쓰기 채점 능력 평가 회고 | Softkleenex Archive" />
     <meta property="og:description" content="한국어 에세이를 내용·구성·표현 3영역으로 자동 채점하고 근거까지 생성하는 모델을 만든 국립국어원 AI말평 경진대회 회고. 51팀 중 27위로 마쳤고, 진짜 병목은 점수모델이 아니라 LLM Judge였다는 사후 진단과, 마감 뒤 git 이력에서 essay 원문 유출을 발견해 고친 이야기를 남겼다." />
     <meta property="og:url" content="https://softkleenex.github.io/posts/korean-writing-assessment-2026/" />
-    <meta property="og:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
-    <meta property="og:image:width" content="460" />
-    <meta property="og:image:height" content="460" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/korean-writing-assessment-2026/leaderboard-judge-gap.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="705" />
     <meta property="article:published_time" content="2026-08-28" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="국립국어원 AI말평 글쓰기 채점 능력 평가 회고 | Softkleenex Archive" />
     <meta name="twitter:description" content="한국어 에세이를 내용·구성·표현 3영역으로 자동 채점하고 근거까지 생성하는 모델을 만든 국립국어원 AI말평 경진대회 회고. 51팀 중 27위로 마쳤고, 진짜 병목은 점수모델이 아니라 LLM Judge였다는 사후 진단과, 마감 뒤 git 이력에서 essay 원문 유출을 발견해 고친 이야기를 남겼다." />
-    <meta name="twitter:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/korean-writing-assessment-2026/leaderboard-judge-gap.png" />
     <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -208,6 +208,7 @@ v9(분포 이동 대비 희석 블렌드)까지 전부 Docker 빌드, GHCR 공�
 <code>0.72~0.77</code> vs <code>0.6727</code>). 진짜 벌어진 지표는 <strong>LLM Judge</strong>였다(상위권
 <code>4.2~4.7</code>, 우리 <code>3.0119</code>). 점수모델을 더 다듬는 것보다 근거(rationale)
 품질을 올리는 게 순위에 더 크게 작용했을 가능성이 높다는 뜻이다.</p>
+<figure><img width="1360" height="705" alt="최종 리더보드의 상위 5팀 범위와 우리 팀 27위. 테스트 RMSE는 상위 5팀이 0.4308에서 0.4461, 우리가 0.4714다. Spearman은 상위 5팀 0.7272에서 0.7672에 우리 0.6727이다. LLM Judge만 4.2808에서 4.6660 대 3.0119로 벌어졌다. 과제기술서가 정한 Judge 기본점이 3점이니, 우리 근거는 기본점에서 거의 움직이지 못한 셈이다." src="/assets/korean-writing-assessment-2026/leaderboard-judge-gap.png" /><figcaption aria-hidden="true">최종 리더보드의 상위 5팀 범위와 우리 팀 27위. 테스트 RMSE는 상위 5팀이 0.4308에서 0.4461, 우리가 0.4714다. Spearman은 상위 5팀 0.7272에서 0.7672에 우리 0.6727이다. LLM Judge만 4.2808에서 4.6660 대 3.0119로 벌어졌다. 과제기술서가 정한 Judge 기본점이 3점이니, 우리 근거는 기본점에서 거의 움직이지 못한 셈이다.</figcaption></figure>
 <h2>마감 전 네 번 실험하고 네 번 다 정직하게 기각했다</h2>
 <p>마감이 다가오면서 v8을 더 개선할 수 있는 네 가지 아이디어를 시도했다.
 이번에는 결과를 보고 기준을 정하지 않고, <strong>실행 전에 통과 기준을
