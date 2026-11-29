@@ -15,14 +15,14 @@
     <meta property="og:title" content="Deep Past 아카드어 번역 | Softkleenex Archive" />
     <meta property="og:description" content="ByT5와 MBR decoding, 사전 lookup으로 Akkadian을 영어로 번역해 33.8371점(954/2673). 정작 가장 오래 붙든 건 Kaggle 자동화의 실패 모드였다." />
     <meta property="og:url" content="https://softkleenex.github.io/posts/kaggle-dpc-tate/" />
-    <meta property="og:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
-    <meta property="og:image:width" content="460" />
-    <meta property="og:image:height" content="460" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/kaggle-dpc-tate/loop-actions-vs-results.png" />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="810" />
     <meta property="article:published_time" content="2026-05-04" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Deep Past 아카드어 번역 | Softkleenex Archive" />
     <meta name="twitter:description" content="ByT5와 MBR decoding, 사전 lookup으로 Akkadian을 영어로 번역해 33.8371점(954/2673). 정작 가장 오래 붙든 건 Kaggle 자동화의 실패 모드였다." />
-    <meta name="twitter:image" content="https://softkleenex.github.io/assets/softkleenex-avatar.png" />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/kaggle-dpc-tate/loop-actions-vs-results.png" />
     <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -173,6 +173,11 @@
 <li>kernel description에 unique <code>SID-</code> timestamp 삽입 후 exact grep matching</li>
 </ul>
 <p>모델링이 아니라 배관 같은 이야기지만, 대회 막판에는 이런 배관이 점수를 지킨다.</p>
+<p>배관이 어떤 상태였는지는 로그 두 개를 겹쳐 보면 드러난다. <code>state.log</code>에는 루프가 실제로 실행한 명령이 <code>301</code>행 남아 있고, <code>history.log</code>에는 그 결과가 <code>15</code>행 남아 있다. 2026-03-19부터 04-05까지 18일 동안 301번 움직여서 15번 돌려받은 셈이다.</p>
+<figure><img width="1360" height="810" alt="state.log 의 루프 행동 301건을 일별 막대로, history.log 의 결과 15행을 같은 날짜 축 아래 패널에 점으로 올린 그림. 03-19와 03-20 이틀 동안 행동 50건에 결과 12건이 들어왔지만 값은 6.3, 30.8, 32.3, 33.6, 33.8 다섯 종류뿐이다. docs/learnings.md 에 기록된 03-20 ghosting 수정 이후로는 행동 251건에 결과가 3건뿐이고 그중 둘은 실패다. 04-02 하루에만 91번 움직였는데 그날 남은 결과 행은 실패 하나다." src="/assets/kaggle-dpc-tate/loop-actions-vs-results.png" /><figcaption aria-hidden="true">state.log 의 루프 행동 301건을 일별 막대로, history.log 의 결과 15행을 같은 날짜 축 아래 패널에 점으로 올린 그림. 03-19와 03-20 이틀 동안 행동 50건에 결과 12건이 들어왔지만 값은 6.3, 30.8, 32.3, 33.6, 33.8 다섯 종류뿐이다. docs/learnings.md 에 기록된 03-20 ghosting 수정 이후로는 행동 251건에 결과가 3건뿐이고 그중 둘은 실패다. 04-02 하루에만 91번 움직였는데 그날 남은 결과 행은 실패 하나다.</figcaption></figure>
+<p>눈에 띄는 건 수정 전후가 갈리는 지점이다. 03-19와 03-20 이틀 동안 루프는 <code>50</code>번 움직였고 결과 <code>12</code>건을 받았는데, 그 12건의 값은 <code>6.3</code>, <code>30.8</code>, <code>32.3</code>, <code>33.6</code>, <code>33.8</code> 다섯 종류뿐이다. <code>6.3</code> 다음에 <code>33.8</code>이 오는 쌍이 두 번 반복되기도 한다. 그리고 같은 03-20자 <code>docs/learnings.md</code>에 <code>grep</code>이 느슨해서 이전 커널의 점수를 집고 있었다는 기록이 있다. 저 12건 중 상당수는 방금 올린 제출의 점수가 아니었을 가능성이 높다.</p>
+<p>고친 뒤로는 반대가 됐다. 루프는 <code>251</code>번 더 움직였지만 로그에 남은 결과는 <code>3</code>건이고 그중 둘은 실패다. 04-02 하루에만 <code>91</code>번 움직였는데 그날 남은 결과 행은 실패 하나다. 마지막 성공 행의 점수는 앞서 나왔던 <code>33.8</code>과 같은 값이고, 붙어 있는 식별자는 <code>SID-PREV-SUCCESS</code>다.</p>
+<p>그러니 이 루프의 문제는 점수가 안 올랐다는 쪽이 아니었다. 점수를 받아 오는 쪽이 먼저 멈췄고, 멈춘 걸 모른 채 251번을 더 움직였다. 본문 위쪽에 적은 <code>33.8 -&gt; 30.8 -&gt; 33.6 -&gt; 32.3</code>도 이 로그에서 나온 값인데, 지금 보면 그게 parameter에 반응한 출렁임이었는지 ghosting이 섞인 값이었는지를 로그만으로는 가를 수 없다. RNA 쪽에서 300회를 돌리고도 점수 칸이 거의 비어 있던 것과 같은 모양이고, 그래서 아래 "다시 한다면" 목록의 마지막 항목을 제일 위로 올려야 한다.</p>
 <h2>놓친 방향</h2>
 <p>회고를 보면, 너무 많은 에너지가 inference optimization과 자동 submission loop에 들어갔다. 반면 상위권과의 차이는 아마 data quality에서 더 크게 났을 가능성이 높다.</p>
 <p>다시 한다면 다음을 먼저 할 것이다.</p>
