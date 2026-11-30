@@ -6,13 +6,21 @@
     <description>AI 대회 회고와 생성형 디자인 제작기. 결과보다 어디서 막혔는지를 남깁니다.</description>
     <language>ko</language>
     <copyright>© 2026 Softkleenex</copyright>
-    <lastBuildDate>Fri, 20 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://softkleenex.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://softkleenex.github.io/assets/softkleenex-avatar.png</url>
       <title>Softkleenex Archive</title>
       <link>https://softkleenex.github.io/</link>
     </image>
+    <item>
+      <title>Claude 프롬프트 캐시를 깨뜨리지 않는 게이트웨이, claude-lb</title>
+      <link>https://softkleenex.github.io/posts/claude-lb/</link>
+      <guid isPermaLink="true">https://softkleenex.github.io/posts/claude-lb/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
+      <category>기록</category>
+      <description>Claude Code와 Anthropic API를 여러 키로 묶을 때 일반 라운드 로빈 프록시가 프롬프트 캐시를 깨뜨리는 구조, system+tools+첫 유저 턴 해시 기반 어피니티와 5h/7d 통합 쿼터 예측으로 claude-lb를 설계한 기록.</description>
+    </item>
     <item>
       <title>카카오테크캠퍼스 4기 회고</title>
       <link>https://softkleenex.github.io/posts/2026-kakao-tech-campus-retrospective/</link>
