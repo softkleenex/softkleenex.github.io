@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upstage Document Parse 독립 검증 | Softkleenex Archive</title>
+    <meta name="description" content="업스테이지가 공개한 DP-Bench 200쪽과 7개 파서의 출력을 공식 평가기로 다시 채점하고, 놓친 표와 오검출, 통계적 유의성, RAG 검색 영향을 추가로 측정했다. DP-Bench에 없는 한국어는 정답을 아는 30쪽과 스캔 열화본을 직접 만들어 API를 호출해 쟀다." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://softkleenex.github.io/posts/2026-document-parse-independent-audit/" />
+    <link rel="icon" href="/assets/softkleenex-avatar.png" />
+    <link rel="apple-touch-icon" href="/assets/softkleenex-avatar.png" />
+    <link rel="alternate" type="application/rss+xml" title="Softkleenex Archive RSS" href="https://softkleenex.github.io/feed.xml" />
+    <meta property="og:site_name" content="Softkleenex Archive" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Upstage Document Parse 독립 검증 | Softkleenex Archive" />
+    <meta property="og:description" content="업스테이지가 공개한 DP-Bench 200쪽과 7개 파서의 출력을 공식 평가기로 다시 채점하고, 놓친 표와 오검출, 통계적 유의성, RAG 검색 영향을 추가로 측정했다. DP-Bench에 없는 한국어는 정답을 아는 30쪽과 스캔 열화본을 직접 만들어 API를 호출해 쟀다." />
+    <meta property="og:url" content="https://softkleenex.github.io/posts/2026-document-parse-independent-audit/" />
+    <meta property="og:image" content="https://softkleenex.github.io/assets/2026-document-parse-independent-audit/fig_main.png" />
+    <meta property="og:image:width" content="2221" />
+    <meta property="og:image:height" content="556" />
+    <meta property="article:published_time" content="2026-11-24" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Upstage Document Parse 독립 검증 | Softkleenex Archive" />
+    <meta name="twitter:description" content="업스테이지가 공개한 DP-Bench 200쪽과 7개 파서의 출력을 공식 평가기로 다시 채점하고, 놓친 표와 오검출, 통계적 유의성, RAG 검색 영향을 추가로 측정했다. DP-Bench에 없는 한국어는 정답을 아는 30쪽과 스캔 열화본을 직접 만들어 API를 호출해 쟀다." />
+    <meta name="twitter:image" content="https://softkleenex.github.io/assets/2026-document-parse-independent-audit/fig_main.png" />
+    <meta name="naver-site-verification" content="07d8e8da57a2f02b48c11e909923ec67" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="/assets/base.css" />
+    <link rel="stylesheet" href="/assets/post.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Upstage Document Parse 독립 검증", "alternativeHeadline": "리더보드를 그대로 재현한 뒤, 리더보드가 보여 주지 않는 것을 쟀다", "description": "업스테이지가 공개한 DP-Bench 200쪽과 7개 파서의 출력을 공식 평가기로 다시 채점하고, 놓친 표와 오검출, 통계적 유의성, RAG 검색 영향을 추가로 측정했다. DP-Bench에 없는 한국어는 정답을 아는 30쪽과 스캔 열화본을 직접 만들어 API를 호출해 쟀다.", "datePublished": "2026-11-24", "inLanguage": "ko-KR", "url": "https://softkleenex.github.io/posts/2026-document-parse-independent-audit/", "mainEntityOfPage": {"@id": "https://softkleenex.github.io/posts/2026-document-parse-independent-audit/"}, "author": {"@id": "https://softkleenex.github.io/#person"}, "publisher": {"@id": "https://softkleenex.github.io/#person"}, "isPartOf": {"@id": "https://softkleenex.github.io/#blog"}, "image": "https://softkleenex.github.io/assets/softkleenex-avatar.png"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://softkleenex.github.io/"}, {"@type": "ListItem", "position": 2, "name": "글", "item": "https://softkleenex.github.io/posts/"}, {"@type": "ListItem", "position": 3, "name": "Upstage Document Parse 독립 검증"}]}</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8567091536004202" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <nav aria-label="주요 탐색">
+        <a class="brand" href="/">
+          <img src="/assets/softkleenex-avatar.png" width="34" height="34" alt="" />
+          <span>Softkleenex Archive</span>
+        </a>
+        <div class="site-nav">
+          <a href="/posts/" aria-current="page">글</a>
+          <a href="/about/">소개</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="https://github.com/softkleenex">GitHub</a>
+        </div>
+      </nav>
+    </header>
+    
+<div class="shell with-explorer">
+  <aside class="explorer" aria-label="글 탐색기">
+  <nav>
+    <div class="ex-group">
+      <p class="ex-head">DACON<span class="ex-n">9</span></p>
+      <ul>
+        <li><a href="/posts/dacon-webgamming/">웹 미니게임 해커톤 회고</a></li>
+        <li><a href="/posts/dacon-etri-human-understanding/">ETRI 휴먼 이해 대회 회고</a></li>
+        <li><a href="/posts/dacon-mosquito-trajectory-prediction/">모기 궤적 예측 대회 회고</a></li>
+        <li><a href="/posts/dacon-hai-2025/">HAI 2025 딥페이크 탐지 회고</a></li>
+        <li><a href="/posts/dacon-k-league-pass-prediction/">K리그 패스 좌표 예측 회고</a></li>
+        <li><a href="/posts/dacon-mai-glm-2025/">MAI 유전체 모델 대회 회고</a></li>
+        <li><a href="/posts/dacon-toss-ctr-prediction/">Toss CTR 예측 대회 회고</a></li>
+        <li><a href="/posts/dacon-shipping-anomaly-detection/">해운물류 센서 이상탐지 회고</a></li>
+        <li><a href="/posts/dacon-car-news-classification/">자동차 뉴스 분류 프롬프트 대회 회고</a></li>
+      </ul>
+    </div>
+    <div class="ex-group">
+      <p class="ex-head">Kaggle<span class="ex-n">7</span></p>
+      <ul>
+        <li><a href="/posts/kaggle-hull-tactical-prediction/">Hull Tactical 시장 예측</a></li>
+        <li><a href="/posts/kaggle-stanford-rna-3d-folding-2/">Stanford RNA 3D 예측</a></li>
+        <li><a href="/posts/kaggle-dpc-tate/">Deep Past 아카드어 번역</a></li>
+        <li><a href="/posts/kaggle-medgemma-clinical-rag-pipeline/">MedGemma 임상 RAG 번역</a></li>
+        <li><a href="/posts/kaggle-heart-disease-prediction/">Kaggle S6E2 심장질환 예측</a></li>
+        <li><a href="/posts/kaggle-arc-prize-2025/">ARC Prize 2025 추상 추론</a></li>
+        <li><a href="/posts/kaggle-jigsaw-acrc-portfolio/">Jigsaw ACRC 룰 위반 분류</a></li>
+      </ul>
+    </div>
+    <div class="ex-group">
+      <p class="ex-head">대회<span class="ex-n">4</span></p>
+      <ul>
+        <li><a href="/posts/2026-ai-top-100-preliminary/">AI_TOP_100 2026 온라인 예선 회고</a></li>
+        <li><a href="/posts/korean-writing-assessment-2026/">국립국어원 AI말평 글쓰기 채점 능력 평가 회고</a></li>
+        <li><a href="/posts/2026-quantum-ai-competition/">Global Quantum AI 회고</a></li>
+        <li><a href="/posts/2026-nypc-retrospective/">2026 NYPC 회고록</a></li>
+      </ul>
+    </div>
+    <div class="ex-group">
+      <p class="ex-head">공모전<span class="ex-n">2</span></p>
+      <ul>
+        <li><a href="/posts/2026-the-color-house/">THE COLOR HOUSE 제작기</a></li>
+        <li><a href="/posts/hlftc/">한화생명 공모전 LifeTwin AI</a></li>
+      </ul>
+    </div>
+    <div class="ex-group">
+      <p class="ex-head">기록<span class="ex-n">4</span></p>
+      <ul>
+        <li><a href="/posts/claude-lb/">Claude 프롬프트 캐시를 깨뜨리지 않는 게이트웨이, claude-lb</a></li>
+        <li><a href="/posts/2026-document-parse-independent-audit/" aria-current="page">Upstage Document Parse 독립 검증</a></li>
+        <li><a href="/posts/2026-kakao-tech-campus-retrospective/">카카오테크캠퍼스 4기 회고</a></li>
+        <li><a href="/posts/dacon-base/">DACON 대회 시작 템플릿</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+  <main id="content">
+    <nav class="breadcrumb" aria-label="탐색 경로">
+      <ol>
+        <li><a href="/">홈</a></li>
+        <li><a href="/posts/">글</a></li>
+        <li aria-current="page">Upstage Document Parse 독립 검증</li>
+      </ol>
+    </nav>
+    <article>
+      <header class="hero">
+        <p class="eyebrow">기록 · 2026</p>
+        <h1>Upstage Document Parse 독립 검증</h1>
+        <p class="lead">리더보드를 그대로 재현한 뒤, 리더보드가 보여 주지 않는 것을 쟀다</p>
+        <p class="meta">
+          <time datetime="2026-11-24">2026년 11월 24일</time>
+        </p>
+      </header>
+      <blockquote>
+<p>리더보드 숫자는 소수점 넷째 자리까지 맞았다. 차이는 리더보드가 채점하지 않는 쪽에 있었다.</p>
+</blockquote>
+<p>문서 파서를 고를 때 사람들은 리더보드부터 본다. 그 숫자가 무엇을 재는지, 한국어 문서에서도 통하는지 궁금해서 업스테이지 Document Parse를 평가용 무료 크레딧으로 직접 불러 혼자 다시 검증했다. 결과는 3쪽 리포트로 정리했다. 이 글은 그 리포트의 요약이다.</p>
+<p>코드와 출력은 Kaggle에 공개했다. 영어 쪽은 <a href="https://www.kaggle.com/code/softkleenex/upstage-dp-bench-independent-audit">upstage-dp-bench-independent-audit</a>, 한국어 쪽은 <a href="https://www.kaggle.com/code/softkleenex/korean-docparse-check">korean-docparse-check</a>다. 노트북은 모두 7개다.</p>
+<h2>무엇을 했나</h2>
+<p>업스테이지가 공개한 DP-Bench는 영어 문서 200쪽, 12개 요소 범주에 정답이 붙어 있다. 7개 파서의 실제 출력(2026-02-09 요청분)도 함께 공개돼 있다. 이걸 Kaggle에서 공식 평가기로 다시 채점했고, 비교용으로 무료인 PyMuPDF와 pymupdf4llm, 오픈소스 Docling을 직접 돌려 같은 평가기에 넣었다.</p>
+<p>리더보드 TEDS는 찾아낸 표만 채점한다. 그래서 놓친 표를 0점으로 넣은 값과 표 검출 F1, 표가 아닌 영역을 표로 낸 개수를 따로 쟀다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>시스템</th>
+<th>NID</th>
+<th>TEDS (리더보드)</th>
+<th>TEDS (놓친 표 0점)</th>
+<th>표 오검출</th>
+<th>평균 지연</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upstage standard</td>
+<td>0.963</td>
+<td>0.961</td>
+<td>0.926</td>
+<td>9</td>
+<td>3.8초</td>
+</tr>
+<tr>
+<td>Upstage enhanced</td>
+<td>0.966</td>
+<td>0.956</td>
+<td>0.921</td>
+<td>10</td>
+<td>7.6초</td>
+</tr>
+<tr>
+<td>AWS</td>
+<td>0.960</td>
+<td>0.955</td>
+<td>0.868</td>
+<td>40</td>
+<td>8.0초</td>
+</tr>
+<tr>
+<td>LlamaParse</td>
+<td>0.905</td>
+<td>0.907</td>
+<td>0.808</td>
+<td>75</td>
+<td>10.9초</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>0.870</td>
+<td>0.779</td>
+<td>0.722</td>
+<td>14</td>
+<td>3.4초</td>
+</tr>
+<tr>
+<td>Docling (오픈소스)</td>
+<td>0.887</td>
+<td>0.922</td>
+<td>0.905</td>
+<td>2</td>
+<td>8.4초</td>
+</tr>
+</tbody>
+</table></div>
+<p>enhanced는 200쪽 중 1쪽 결과가 없어 199쪽 평균이다. Docling은 좌표가 없어 정답 영역 필터를 끄고 채점했다. 리포트 원표에는 Unstructured, Google, PyMuPDF, pymupdf4llm도 있다.</p>
+<figure><img width="2221" height="556" alt="왼쪽은 리더보드 TEDS와 놓친 표를 0점으로 넣은 TEDS, 가운데는 표가 아닌 영역을 표로 낸 개수, 오른쪽은 표 셀 값 검색 1순위 적중률" src="/assets/2026-document-parse-independent-audit/fig_main.png" /><figcaption aria-hidden="true">왼쪽은 리더보드 TEDS와 놓친 표를 0점으로 넣은 TEDS, 가운데는 표가 아닌 영역을 표로 낸 개수, 오른쪽은 표 셀 값 검색 1순위 적중률</figcaption></figure>
+<h2>영어 DP-Bench에서 확인한 것</h2>
+<p>놓친 표를 0점으로 넣으면 Upstage 0.926, AWS 0.868, LlamaParse 0.808로 격차가 리더보드보다 벌어진다. 오검출도 9건, 40건, 75건이었다. 다만 표만 놓고 보면 Docling이 검출 F1 0.973, 오검출 2건으로 Upstage에 근접하거나 앞섰다. Upstage가 앞선 쪽은 텍스트 정확도(NID 0.963 대 0.887), 지연, 차트 변환이었다.</p>
+<p>텍스트와 읽기 순서를 재는 NID는 상위권끼리 구분되지 않았다. Upstage standard와 AWS의 문서별 차이는 평균 +0.003, 95% 신뢰구간이 [-0.010, +0.017]이다.</p>
+<p>enhanced가 NID에서 앞선 것은 집계 차이였다. enhanced에서 빠진 1쪽은 standard가 0.054점을 받은 인포그래픽 포스터다. 같은 199쪽으로 맞추면 standard 0.967, enhanced 0.966이다. 지연 중앙값은 3.6초 대 7.1초였다. 영어에서 enhanced가 확실히 앞선 곳은 차트 라벨 단어 인식(84% 대 98%) 하나였다.</p>
+<p>차트를 축 값이 담긴 표로 바꾼 것은 Upstage뿐이었다. 차트가 있는 47쪽에서 standard는 차트 66개를 HTML 표로 냈다. 범례 OCR 오류가 표 머리에 그대로 들어간 경우도 있었다.</p>
+<p>RAG 검색에도 넣어 봤다. 표 셀 값 300개를 행 이름과 열 이름으로 BM25 검색했더니, 700자 단순 청킹에서는 Upstage standard의 1순위 적중률이 59.7%로 AWS 66.3%보다 낮았다. 실패 대부분은 맞는 문서의 다른 청크로 간 경우였다. 표를 행마다 머리행을 붙여 쪼개자 standard 73.3%, enhanced 77.0%가 됐고 AWS는 67.3%로 거의 그대로였다. 파서 차이만큼 청킹 방식이 점수를 바꿨다.</p>
+<h2>한국어는 직접 만들었다</h2>
+<p>DP-Bench에는 한국어가 없다. 한국어 위키백과 30개 항목의 본문과 표를 A4 한 쪽씩 세 가지 배치로 조판하고, 같은 쪽을 150dpi로 다시 찍어 기울기, 흐림, 잡음, JPEG 압축을 넣은 스캔 열화본을 만들었다. 정답을 정확히 아는 세트라 같은 공식 평가기로 잴 수 있다.</p>
+<figure><img width="2000" height="660" alt="같은 30쪽의 원본 PDF와 스캔 열화본 NID, 그리고 표 TEDS를 한자 병기 여부로 나눈 값" src="/assets/2026-document-parse-independent-audit/fig_ko.png" /><figcaption aria-hidden="true">같은 30쪽의 원본 PDF와 스캔 열화본 NID, 그리고 표 TEDS를 한자 병기 여부로 나눈 값</figcaption></figure>
+<p>Upstage standard는 스캔으로 열화시켜도 NID가 0.994에서 0.994로 그대로였고 한글 음절 재현율은 100%였다. 영어에서 표 검출이 좋았던 Docling(EasyOCR 한국어)은 원본 0.971에서 스캔 0.409로 떨어졌고, 스캔본 한글을 34.6%만 읽었다. 원본 PDF에서는 텍스트 레이어를 그대로 꺼내 쓰기 때문에 높게 나온다.</p>
+<p>standard의 표 점수가 0.950으로 enhanced(0.996)보다 낮았던 이유는 한자였다. "선산읍 / 善山邑" 같은 한자 병기 열이 있는 표 10개에서 standard는 한자 칸을 비웠다. 한자 없는 표 20개는 0.992, 한자 병기 표는 0.867이었다. enhanced는 두 경우 모두 0.997 안팎이었다.</p>
+<figure><img width="2020" height="656" alt="스캔본 한자 열을 standard는 빈칸으로, enhanced는 정답대로 낸 예시와 같은 문장을 스캔본에서 읽은 결과" src="/assets/2026-document-parse-independent-audit/fig_ko_case.png" /><figcaption aria-hidden="true">스캔본 한자 열을 standard는 빈칸으로, enhanced는 정답대로 낸 예시와 같은 문장을 스캔본에서 읽은 결과</figcaption></figure>
+<p>실제 한글 파일도 넣어 봤다. 학교에서 배포한 19쪽 HWP 서식을 18초에 처리했고 표 25개가 나왔다. kordoc으로 원문에서 꺼낸 텍스트 기준 한글 음절 재현율 100%, 단어 재현율 96.6%였다. 비교한 오픈소스 세 도구는 HWP를 읽지 못했다. 반면 한글 프로그램이 아닌 도구로 만든 HWPX는 422로 거절됐고, rhwp로 만든 HWP는 빈 결과가 나왔다.</p>
+<h2>한계</h2>
+<p>DP-Bench는 영어 200쪽뿐이고 경쟁사 결과는 업스테이지가 2026-02-09에 받은 것을 그대로 썼다. 한국어 세트는 위키백과 본문을 직접 조판한 30쪽이라 실제 스캔 문서보다 단순하고 열화도 합성이다. HWP는 실제 파일 1개만 확인했다. 한국어 쪽당 시간은 국내 네트워크에서 업로드를 포함해 잰 값이라 DP-Bench 지연과 직접 비교할 수 없다. API 비용은 콘솔 무료 크레딧 안에서 해결했다.</p>
+<p>공개 벤치마크 숫자를 다시 맞춰 보는 데서 시작했는데, 실제로 시간을 쓴 곳은 리더보드가 세지 않는 항목이었다. 놓친 표, 한자 칸, 청킹 방식처럼 실제 문서를 넣었을 때 결과를 바꾸는 것들이다.</p>
+    </article>
+    <nav class="postnav" aria-label="글 이동">
+      <a class="pn prev" href="/posts/2026-kakao-tech-campus-retrospective/">
+        <span>이전 글</span><strong>카카오테크캠퍼스 4기 회고</strong>
+      </a>
+      <a class="pn next" href="/posts/claude-lb/">
+        <span>다음 글</span><strong>Claude 프롬프트 캐시를 깨뜨리지 않는 게이트웨이, claude-lb</strong>
+      </a>
+    </nav>
+  </main>
+</div>
+
+    <footer class="site-footer">
+      <div>
+        <p>© 2026 Softkleenex. Softkleenex Archive.</p>
+        <p>
+          <a href="/posts/">글 목록</a> · <a href="/about/">소개</a> ·
+          <a href="/about/#contact">문의</a> · <a href="/feed.xml">RSS</a> ·
+          <a href="https://github.com/softkleenex">GitHub</a> ·
+          <a href="/privacy/">개인정보처리방침</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

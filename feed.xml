@@ -22,6 +22,14 @@
       <description>Claude Code와 Anthropic API를 여러 키로 묶을 때 일반 라운드 로빈 프록시가 프롬프트 캐시를 깨뜨리는 구조, system+tools+첫 유저 턴 해시 기반 어피니티와 5h/7d 통합 쿼터 예측으로 claude-lb를 설계한 기록.</description>
     </item>
     <item>
+      <title>Upstage Document Parse 독립 검증</title>
+      <link>https://softkleenex.github.io/posts/2026-document-parse-independent-audit/</link>
+      <guid isPermaLink="true">https://softkleenex.github.io/posts/2026-document-parse-independent-audit/</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
+      <category>기록</category>
+      <description>업스테이지가 공개한 DP-Bench 200쪽과 7개 파서의 출력을 공식 평가기로 다시 채점하고, 놓친 표와 오검출, 통계적 유의성, RAG 검색 영향을 추가로 측정했다. DP-Bench에 없는 한국어는 정답을 아는 30쪽과 스캔 열화본을 직접 만들어 API를 호출해 쟀다.</description>
+    </item>
+    <item>
       <title>카카오테크캠퍼스 4기 회고</title>
       <link>https://softkleenex.github.io/posts/2026-kakao-tech-campus-retrospective/</link>
       <guid isPermaLink="true">https://softkleenex.github.io/posts/2026-kakao-tech-campus-retrospective/</guid>

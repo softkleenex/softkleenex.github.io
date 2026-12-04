@@ -65,17 +65,17 @@
       <p class="desc">Claude Code와 Anthropic API를 여러 키로 묶을 때 일반 라운드 로빈 프록시가 프롬프트 캐시를 깨뜨리는 구조, system+tools+첫 유저 턴 해시 기반 어피니티와 5h/7d 통합 쿼터 예측으로 claude-lb를 설계한 기록.</p>
       <time datetime="2026-11-30">2026년 11월 30일</time>
     </a>
+    <a class="entry" href="/posts/2026-document-parse-independent-audit/">
+      <p class="kicker">기록</p>
+      <h2>Upstage Document Parse 독립 검증</h2>
+      <p class="desc">업스테이지가 공개한 DP-Bench 200쪽과 7개 파서의 출력을 공식 평가기로 다시 채점하고, 놓친 표와 오검출, 통계적 유의성, RAG 검색 영향을 추가로 측정했다. DP-Bench에 없는 한국어는 정답을 아는 30쪽과 스캔 열화본을 직접 만들어 API를 호출해 쟀다.</p>
+      <time datetime="2026-11-24">2026년 11월 24일</time>
+    </a>
     <a class="entry" href="/posts/2026-kakao-tech-campus-retrospective/">
       <p class="kicker">기록</p>
       <h2>카카오테크캠퍼스 4기 회고</h2>
       <p class="desc">결식아동 지원 가게 명단이 낡는 문제를 AI 에이전트의 조사와 확인 전화로 푼 선한레이더. 8월 전화 인터뷰 한마디에서 시작해 경산시 명단 232곳을 실제로 검증하고, 발표 뒤 두 기관의 도입 문의를 받기까지 팀장 시점의 기록.</p>
       <time datetime="2026-11-20">2026년 11월 20일</time>
-    </a>
-    <a class="entry" href="/posts/2026-ai-top-100-preliminary/">
-      <p class="kicker">대회</p>
-      <h2>AI_TOP_100 2026 온라인 예선 회고</h2>
-      <p class="desc">카카오톡 봇으로 동작하는 고객 응대 에이전트를 5시간 안에 만들어 제출한 AI_TOP_100 2026 온라인 예선 회고. 1초 웹훅 SLA와 500자 상한은 코드로 강제해 공개 테스트케이스 15건을 전수 통과했지만, 배점 1번인 인터뷰 지식 발굴은 발굴률 계기를 중간에 놓은 채 7명에서 멈췄다.</p>
-      <time datetime="2026-11-04">2026년 11월 4일</time>
     </a>
   </main>
 </div>
@@ -83,7 +83,7 @@
 // 개편 전 주소를 새 주소로 보낸다. GitHub Pages 는 서버 리다이렉트를 만들 수 없어
 // 404 페이지에서 경로를 해석한다.
 (function () {
-  var SLUGS = ["claude-lb", "2026-kakao-tech-campus-retrospective", "2026-ai-top-100-preliminary", "korean-writing-assessment-2026", "2026-quantum-ai-competition", "2026-the-color-house", "2026-nypc-retrospective", "kaggle-hull-tactical-prediction", "hlftc", "dacon-webgamming", "dacon-etri-human-understanding", "dacon-mosquito-trajectory-prediction", "dacon-base", "kaggle-stanford-rna-3d-folding-2", "kaggle-dpc-tate", "kaggle-medgemma-clinical-rag-pipeline", "kaggle-heart-disease-prediction", "dacon-hai-2025", "dacon-k-league-pass-prediction", "dacon-mai-glm-2025", "kaggle-arc-prize-2025", "kaggle-jigsaw-acrc-portfolio", "dacon-toss-ctr-prediction", "dacon-shipping-anomaly-detection", "dacon-car-news-classification"];
+  var SLUGS = ["claude-lb", "2026-document-parse-independent-audit", "2026-kakao-tech-campus-retrospective", "2026-ai-top-100-preliminary", "korean-writing-assessment-2026", "2026-quantum-ai-competition", "2026-the-color-house", "2026-nypc-retrospective", "kaggle-hull-tactical-prediction", "hlftc", "dacon-webgamming", "dacon-etri-human-understanding", "dacon-mosquito-trajectory-prediction", "dacon-base", "kaggle-stanford-rna-3d-folding-2", "kaggle-dpc-tate", "kaggle-medgemma-clinical-rag-pipeline", "kaggle-heart-disease-prediction", "dacon-hai-2025", "dacon-k-league-pass-prediction", "dacon-mai-glm-2025", "kaggle-arc-prize-2025", "kaggle-jigsaw-acrc-portfolio", "dacon-toss-ctr-prediction", "dacon-shipping-anomaly-detection", "dacon-car-news-classification"];
   var path = location.pathname.replace(/\/+$/, "");
   var last = path.split("/").pop();
   var dest = null;
