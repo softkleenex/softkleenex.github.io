@@ -6,13 +6,21 @@
     <description>AI 대회 회고와 생성형 디자인 제작기. 결과보다 어디서 막혔는지를 남깁니다.</description>
     <language>ko</language>
     <copyright>© 2026 Softkleenex</copyright>
-    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://softkleenex.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://softkleenex.github.io/assets/softkleenex-avatar.png</url>
       <title>Softkleenex Archive</title>
       <link>https://softkleenex.github.io/</link>
     </image>
+    <item>
+      <title>제5회 K-water AI 경진대회 회고: 에이전트로 2주 동안 대회를 운영해 보니</title>
+      <link>https://softkleenex.github.io/posts/2026-kwater-ai/</link>
+      <guid isPermaLink="true">https://softkleenex.github.io/posts/2026-kwater-ai/</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>대회</category>
+      <description>Claude Code 메인 세션 하나가 분류기·문장 작성기·리더보드 프로브·리서치 하위 에이전트를 지휘해 2주 동안 K-water AI 경진대회를 운영한 기록. 원격 GPU PC와 Kaggle 비공개 커널, 브라우저 자동 업로드와 감시 루프, 사전 등록한 해독 규칙, 사람이 맡은 일의 경계를 정리했다. 상금권(Private 진출선 20위)에는 12.7점 모자랐다.</description>
+    </item>
     <item>
       <title>Claude 프롬프트 캐시를 깨뜨리지 않는 게이트웨이, claude-lb</title>
       <link>https://softkleenex.github.io/posts/claude-lb/</link>

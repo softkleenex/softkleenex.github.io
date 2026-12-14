@@ -5,7 +5,7 @@ AI 대회 회고와 생성형 디자인 제작기를 쓰는 블로그입니다.
 
 **[softkleenex.github.io](https://softkleenex.github.io/)** · [글 목록](https://softkleenex.github.io/posts/) · [소개](https://softkleenex.github.io/about/) · [RSS](https://softkleenex.github.io/feed.xml)
 
-## 글 26편
+## 글 27편
 
 ### DACON — 국내 AI 경진대회 회고 (9편)
 
@@ -29,8 +29,9 @@ AI 대회 회고와 생성형 디자인 제작기를 쓰는 블로그입니다.
 - [ARC Prize 2025 추상 추론](https://softkleenex.github.io/posts/kaggle-arc-prize-2025/) — 2025-11-17
 - [Jigsaw ACRC 룰 위반 분류](https://softkleenex.github.io/posts/kaggle-jigsaw-acrc-portfolio/) — 2025-10-25
 
-### 대회 — 주최사가 직접 여는 대회 회고 (4편)
+### 대회 — 주최사가 직접 여는 대회 회고 (5편)
 
+- [제5회 K-water AI 경진대회 회고: 에이전트로 2주 동안 대회를 운영해 보니](https://softkleenex.github.io/posts/2026-kwater-ai/) — 2026-12-14
 - [AI_TOP_100 2026 온라인 예선 회고](https://softkleenex.github.io/posts/2026-ai-top-100-preliminary/) — 2026-11-04
 - [국립국어원 AI말평 글쓰기 채점 능력 평가 회고](https://softkleenex.github.io/posts/korean-writing-assessment-2026/) — 2026-08-28
 - [Global Quantum AI 회고](https://softkleenex.github.io/posts/2026-quantum-ai-competition/) — 2026-08-10
