@@ -210,7 +210,10 @@ v9(분포 이동 대비 희석 블렌드)까지 전부 Docker 빌드, GHCR 공�
 격차는 크지 않았다(RMSE <code>0.43~0.46</code> vs 우리 <code>0.4714</code>, Spearman
 <code>0.72~0.77</code> vs <code>0.6727</code>). 진짜 벌어진 지표는 <strong>LLM Judge</strong>였다(상위권
 <code>4.2~4.7</code>, 우리 <code>3.0119</code>). 점수모델을 더 다듬는 것보다 근거(rationale)
-품질을 올리는 게 순위에 더 크게 작용했을 가능성이 높다는 뜻이다.</p>
+품질을 올리는 게 순위에 더 크게 작용했을 가능성이 높다는 뜻이다.
+공개된 지표가 무엇을 세고 무엇을 빼는지 직접 확인해 본 기록은
+<a href="/posts/2026-document-parse-independent-audit/">Upstage Document Parse 독립 검증</a>에
+있다. 거기서는 리더보드 TEDS가 찾아낸 표만 채점한다는 점이 핵심이었다.</p>
 <figure><img width="1360" height="705" alt="최종 리더보드의 상위 5팀 범위와 우리 팀 27위. 테스트 RMSE는 상위 5팀이 0.4308에서 0.4461, 우리가 0.4714다. Spearman은 상위 5팀 0.7272에서 0.7672에 우리 0.6727이다. LLM Judge만 4.2808에서 4.6660 대 3.0119로 벌어졌다. 과제기술서가 정한 Judge 기본점이 3점이니, 우리 근거는 기본점에서 거의 움직이지 못한 셈이다." src="/assets/korean-writing-assessment-2026/leaderboard-judge-gap.png" /><figcaption aria-hidden="true">최종 리더보드의 상위 5팀 범위와 우리 팀 27위. 테스트 RMSE는 상위 5팀이 0.4308에서 0.4461, 우리가 0.4714다. Spearman은 상위 5팀 0.7272에서 0.7672에 우리 0.6727이다. LLM Judge만 4.2808에서 4.6660 대 3.0119로 벌어졌다. 과제기술서가 정한 Judge 기본점이 3점이니, 우리 근거는 기본점에서 거의 움직이지 못한 셈이다.</figcaption></figure>
 <h2>마감 전 네 번 실험하고 네 번 다 정직하게 기각했다</h2>
 <p>마감이 다가오면서 v8을 더 개선할 수 있는 네 가지 아이디어를 시도했다.

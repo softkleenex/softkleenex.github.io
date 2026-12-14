@@ -71,4 +71,4 @@ repo의 README는 이 프로젝트를 `Autonomous MLOps Pipeline`으로 설명�
 
 에이전트가 실제로 무슨 판단을 했는지는 [docs/current_strategy.txt](https://github.com/softkleenex/kaggle-stanford-rna-3d-folding-2/blob/HEAD/docs/current_strategy.txt)와 [docs/reflect_prompt.txt](https://github.com/softkleenex/kaggle-stanford-rna-3d-folding-2/blob/HEAD/docs/reflect_prompt.txt), 그리고 [notebooks/](https://github.com/softkleenex/kaggle-stanford-rna-3d-folding-2/tree/HEAD/notebooks) 아래 실행 로그에 그대로 남아 있다.
 
-RNA 구조 예측 자체보다, 사람이 자는 동안 돌아가는 루프를 어떻게 검증하느냐가 더 어려운 문제였다.
+RNA 구조 예측 자체보다, 사람이 자는 동안 돌아가는 루프를 어떻게 검증하느냐가 더 어려운 문제였다. 그런 루프를 여러 계정으로 나눠 돌릴 때 입력 비용이 어디서 새는지는 [claude-lb](/posts/claude-lb/)에 따로 정리했다.

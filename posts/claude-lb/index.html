@@ -124,6 +124,7 @@
         </p>
       </header>
       <p>Claude Code나 Anthropic API를 여러 키로 묶어 쓰기 위해 일반 LLM 프록시(라운드 로빈 등)를 앞에 붙이면, 한 가지 이상한 현상이 생긴다. <code>429</code> 레이트 리밋은 확실히 줄어들고 가용성도 좋아지는데, <strong>입력 토큰 비용이 조용히 2배 가까이 늘어난다.</strong></p>
+<p>여러 키를 묶게 되는 계기는 대개 자동화 루프 쪽이다. <a href="/posts/kaggle-stanford-rna-3d-folding-2/">Stanford RNA 3D 예측</a>에서 에이전트 루프를 300회 이상 돌렸을 때처럼, 같은 시스템 프롬프트와 툴 정의를 수백 번 다시 싣는 작업이 한도에 먼저 부딪힌다.</p>
 <p>프록시의 버그가 아니다. 일반 로드밸런서의 분산 방식과 Anthropic 프롬프트 캐시의 격리 구조가 정면으로 충돌하기 때문이다. 이 문제를 풀기 위해 <code>codex-lb</code>에서 영감을 받아 Anthropic API와 Claude 구독에 특화한 셀프호스팅 게이트웨이 <a href="https://github.com/softkleenex/claude-lb"><code>claude-lb</code></a>를 만들었다.</p>
 <figure><img width="2880" height="1800" alt="claude-lb 대시보드 — 프롬프트 캐시 절감액, 예상 비용, 5시간/7일 구독 잔여 용량과 주간 페이스를 한 화면에서 보여준다" src="/assets/claude-lb/dashboard-light.png" /><figcaption aria-hidden="true">claude-lb 대시보드 — 프롬프트 캐시 절감액, 예상 비용, 5시간/7일 구독 잔여 용량과 주간 페이스를 한 화면에서 보여준다</figcaption></figure>
 <h2>1. 프롬프트 캐시는 "키 단위"로 격리된다</h2>
@@ -191,7 +192,7 @@
 <li><strong>1턴과 20턴이 정확히 같은 해시</strong>를 만들어 같은 업스트림 계정에 고정된다.</li>
 <li>같은 저장소에서 시작한 <strong>다른 대화는 첫 user 메시지가 다르므로 자연스럽게 다른 계정으로 분산</strong>된다.</li>
 </ul>
-<p>여기에 <strong>Rendezvous Hashing(HRW)</strong>을 폴백으로 두었다. 인메모리 매핑이 비어 있는 콜드 스타트나 재시작 직후에도 Redis 같은 외부 저장소 없이 같은 계정을 찾고, 풀에 계정이 추가·제거돼도 전체 대화의 <code>~1/N</code>만 이동하고 나머지는 캐시를 유지한다. 물론 고정된 계정이 <code>429</code>나 <code>529</code>를 반환하면 어피니티는 소프트 힌트로만 작동하므로 즉시 다음 정상 계정으로 페일오버한다.</p>
+<p>여기에 <strong>Rendezvous Hashing(HRW)</strong>을 폴백으로 두었다. 인메모리 매핑이 비어 있는 콜드 스타트나 재시작 직후에도 Redis 같은 외부 저장소 없이 같은 계정을 찾고, 풀에 계정이 추가·제거돼도 전체 대화의 <code>~1/N</code>만 이동하고 나머지는 캐시를 유지한다. 물론 고정된 계정이 <code>429</code>나 <code>529</code>를 반환하면 어피니티는 소프트 힌트로만 작동하므로 즉시 다음 정상 계정으로 페일오버한다. 다만 요청 쪽에 응답 시간 상한이 걸려 있으면 페일오버 한 번이 그 예산을 그대로 먹는다. <a href="/posts/2026-ai-top-100-preliminary/">AI_TOP_100 2026 온라인 예선</a>에서 1초 웹훅 SLA를 코드로 강제했던 것처럼 상한이 명시된 클라이언트라면, 게이트웨이를 끼우기 전에 재시도 한 번의 지연 예산부터 계산해 두는 편이 낫다.</p>
 <h2>3. 구독과 API 키를 한 풀에서 다룰 때 부딪힌 두 가지</h2>
 <p>Console API 키만 묶을 때는 단순 RPM/TPM과 <code>429</code> 쿨다운으로도 어느 정도 굴러간다. 하지만 Claude Pro·Max 구독 계정을 Console API 키와 같은 풀에 넣으면 두 가지가 새로 필요하다.</p>
 <p><strong>5시간 / 7일 통합 쿼터 수학.</strong> Anthropic은 응답 헤더(<code>anthropic-ratelimit-unified-*</code>)로 5시간 롤링 윈도우와 7일 주간 쿼터 사용률을 내려준다. <code>claude-lb</code>는 매 응답마다 이 헤더를 파싱해 <code>QuotaHistory</code> 스냅샷을 쌓고, EWMA 소진 속도로 리셋 전 고갈 위험(<code>safe</code> / <code>warning</code> / <code>danger</code> / <code>critical</code>)을 계산한다. 여기에 <code>burn_first</code> / <code>normal</code> / <code>preserve</code> 정책과 계정별 <code>spend_cap_usd</code>를 결합해 곧 리셋되는 구독 쿼터를 먼저 쓰고 초과분만 Console API 키로 넘길 수 있게 했다.</p>

@@ -38,7 +38,7 @@ repo README에는 Flesch-Kincaid Grade Level 기준으로 설명 난이도를 �
 
 수치만 보면 약 `53%` 정도 언어 복잡도를 낮춘 셈이다. 그런데 노트북을 열어 보면 이 표는 절반만 측정값이다. `run_pipeline` 안에서 등급을 다루는 줄은 `grade = textstat.flesch_kincaid_grade(patient_sum)`과 `improvement = 15.3 - grade` 둘뿐이다. 환자용 설명 쪽 `7.2`는 실제로 잰 값이 맞지만, 비교 기준인 `15.3`은 임상 리포트를 잰 값이 아니라 코드에 박아 둔 상수다. 같이 적어 둔 `100% clinical fidelity`도 어디에서도 측정되지 않는다.
 
-비교의 한쪽을 고정해 두면 그 뒤의 퍼센트는 모델이 아니라 상수가 결정한다. 임상 리포트가 실제로 Grade 11이었든 18이었든 README의 숫자는 똑같이 나온다.
+비교의 한쪽을 고정해 두면 그 뒤의 퍼센트는 모델이 아니라 상수가 결정한다. 임상 리포트가 실제로 Grade 11이었든 18이었든 README의 숫자는 똑같이 나온다. 공개된 숫자가 무엇을 기준으로 잰 값인지 확인하는 작업은 [Upstage Document Parse 독립 검증](/posts/2026-document-parse-independent-audit/)에서 리더보드를 공식 평가기로 다시 채점하며 한 번 더 했다.
 
 남아 있는 산출물은 두 건뿐이다. 실행 셀이 `df = pd.read_json(vqa_json).head(2)`로 데이터셋 앞 두 건만 돌기 때문이다. 그리고 저장하는 것도 3단계 중 둘뿐이다. `f.write(f"# {sample_id}\n{final_clin}\n\n{patient_sum}")` 한 줄이라, 첫 단계 관찰 결과는 파일에 남지 않는다. 그 네 칸을 열어 보면 파이프라인이 실제로 어디까지 갔는지가 보인다.
 
